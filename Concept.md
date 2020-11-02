@@ -1,40 +1,7 @@
-## Research Case
+### Intro
+The cities become busier and busier every year. In the centrum areas of the cities is hardly room for cars from every visitor. This is the reason most city centers can be reached with public transport. But public transport can be very expensive if you travel with multiple persons, especially for long distances. But parking your car near the city center can be very expensive as well. The solution for this is the P+R parking areas. Often there is a special offer when you park your car in a P+R and travel the last bit into the city center with public transport. This saves you a high parking bill and the time of searching for a viable parking spot near the city.  
 
-**Main research question: At which train stations are you able to park your car?**  
-> Assumption: I think you can park your care more often at smaller train stations. For the bigger ones you usually have P+R parking places outside the city center to reach it.
-
-**Sub question 1:** Can you also recharge your parked car?   
-> Assumption: I think there will be at least 4 electric charge parking spots for each parking area. But I also think this number will increase if the total amount of parking spots increases. Let's say 2 electric for each 150 parking spots.
-
-**Sub question 2:** Are you able to park your car if you are disabled?   
-> Assumption: This has to be a must. But often there are only 2 or 3 disabled parking places. I'm intrigued to find out if there are more on the bigger parking areas.
-
-**Sub question 3:** Where can you grab an OV-fiets after you parked your car?
-> Assumption: In The Netherlands, you can rend a bike at train stations, these are called an OV-fiets. I assume if you can park your car there would be 5-10 bikes available to enter the city center from there on out.
-
-**(Optional) Sub question 4:** Which P+R is the best parking spot for visiting Amsterdam Central station?
-> Assumption: That depends on price and location with a decent public transport option. I know for a fact that the one in Amsterdam Noord is a decent one, although I don't know much about the other P+R's.
-
-### Which data do I need?
-#### mandetory
-**Parking areas locations**  
-Variables: location  
-Dataset: [Geo parkeer garages]([RDW dataset: GEO Parkeerkarages](https://opendata.rdw.nl/Parkeren/GEO-Parkeer-Garages/t5pc-eb34)  
-Dataset: [RDW dataset: Geometrie gebied](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-GEOMETRIE-GEBIED/nsk3-v9n7)  
-Dataset: [NS API - P+R locations](https://apiportal.ns.nl/docs/services/Places-API/operations/autoSuggest)  
-
-**Electric charge and disabled parking spaces**  
-Variables: total amount of parking spaces, electric charge parking spaces, disabled parking spaces.  
-Dataset: [RDW dataset: Specificaties parkeergebieden](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-SPECIFICATIES-PARKEERGEBIED/b3us-f26s)  
-
-**NS station locations**  
-Variables: location  
-Dataset: [NS API - Places](https://apiportal.ns.nl/docs/services/Places-API/operations/autoSuggest)   
-
-**OV Fiets locations and amount**  
-Variables: Location, amount  
-Dataset: [NS API - Places](https://apiportal.ns.nl/docs/services/Places-API/operations/autoSuggest)   
-
+But there is another group, these are the people that want to travel by train, but cannot park their car at the train station. Take for example Amsterdam Central station, it's nearly impossible to park your car near and if you are able to find a parking garage, you probably pay a high amount. The P+R parking areas are also a solution for this group, park your car for a reasonable or sometimes even free, depending on what city, and travel to the train station with other public transport.  
 
 ### Concept
 Making a geographical map for parking places near train stations and inform the reader about electric charge spots and the amount of disabled spots.  
@@ -42,5 +9,43 @@ Making a geographical map for parking places near train stations and inform the 
 In the drawing below I visualized my idea for the first time. In my concept, the orange dots are the parking areas where you can park your car. The green ones are free P+R parking places. I'm not 100% sure yet if I want to highlight the difference.
 
 <img width="820" alt="Schermafbeelding 2020-10-30 om 10 32 43" src="https://user-images.githubusercontent.com/55492381/97689105-6748a800-1a9b-11eb-98f7-9ba9dd1b3fe6.png">
+
+### Research questions
+
+**Main research question: Are all Randstad cities providing P+R parking areas?**  
+> Assumption: I assume that all Randstad cities have P+R parking areas because it's such a good option to get people to leave their car and don't overcrowd the city center with vehicles.  
+
+**Sub question 1:** What about cities outside of the Randstad?  
+> Assumption: I assume that some of the bigger cities outside of the Randstad will have P+R parking places, also for their train stations. I think it also depends on how much parking space there is at the train stations itself and if the city centers try to ward off cars.  
+
+**Sub question 2:** Is there a difference in rate for the Randstad cites and outside?   
+> Assumption: I think the P+R services are more often paid than free in the Randstad and often more free than paid outside of the Randstad. But I also think that although it probably is paid inside the Randstad, there are more special offers or arrangements with public transport.  
+  
+#### Long stretch goals:   
+**Sub question 3:** How long does it take to reach the train stations from a P+R?  
+> Assumption: I'm interested to find out which is the best P+R near a city to reach the train station, but also I'm interested if the rate is higher because of its better location.  
+
+**Sub question 4:** How long does it take to reach the city center from a P+R?  
+> Assumption: I'm interested to find out which is the best P+R near a city to reach the city center, but also I'm interested if the rate is higher because of its better location.  
+
+### Which data do I need?
+**P+R parking areas PAID**  
+Variables: location (city), NS station code  
+Dataset: [NS API - P+R locations](https://apiportal.ns.nl/docs/services/Places-API/operations/autoSuggest)  
+
+**P+R parking areas FREE**  
+Variables: location (city), NS station code  
+Dataset: [NS API - P+R locations](https://apiportal.ns.nl/docs/services/Places-API/operations/autoSuggest)  
+
+**NS station locations**  
+Variables: location, NS Station code  
+Dataset: [NS API - Places](https://apiportal.ns.nl/docs/services/Places-API/operations/autoSuggest)   
+
+**Travel distance to location**  
+Not really sure yet how and what I need.  
+But there are in one of the NS API's to find this out.  
+
+
+
 
 
