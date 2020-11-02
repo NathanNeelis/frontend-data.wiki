@@ -39,9 +39,7 @@ Not really sure yet how and what I need.
 But there are in one of the NS API's to find this out.  
 
 ### Concept main research question & sub question 1
-To give insight into the main research question and the first subquestion I made two different sketches:  
-1. Violin plot  
-2. Radar chart  
+To give insight into the main research question and the first subquestion I made two different sketches, a violin plot and a radar chart.  
 I decided to go with the radar-chart because I think it a better overview of the 3 different layers of data that I want to communicate.  
   
 #### Violin plot sketch
