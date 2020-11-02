@@ -3,13 +3,6 @@ The cities become busier and busier every year. In the centrum areas of the citi
 
 But there is another group, these are the people that want to travel by train, but cannot park their car at the train station. Take for example Amsterdam Central station, it's nearly impossible to park your car near and if you are able to find a parking garage, you probably pay a high amount. The P+R parking areas are also a solution for this group, park your car for a reasonable or sometimes even free, depending on what city, and travel to the train station with other public transport.  
 
-### Concept
-Making a geographical map for parking places near train stations and inform the reader about electric charge spots and the amount of disabled spots.  
-  
-In the drawing below I visualized my idea for the first time. In my concept, the orange dots are the parking areas where you can park your car. The green ones are free P+R parking places. I'm not 100% sure yet if I want to highlight the difference.
-
-<img width="820" alt="Schermafbeelding 2020-10-30 om 10 32 43" src="https://user-images.githubusercontent.com/55492381/97689105-6748a800-1a9b-11eb-98f7-9ba9dd1b3fe6.png">
-
 ### Research questions
 
 **Main research question: Are all Randstad cities providing P+R parking areas?**  
@@ -30,7 +23,7 @@ In the drawing below I visualized my idea for the first time. In my concept, the
 
 ### Which data do I need?
 **P+R parking areas PAID**  
-Variables: location (city), NS station code  
+Variables: location (city), NS station code, regular day rate, Public transport day rate  
 Dataset: [NS API - P+R locations](https://apiportal.ns.nl/docs/services/Places-API/operations/autoSuggest)  
 
 **P+R parking areas FREE**  
@@ -45,7 +38,26 @@ Dataset: [NS API - Places](https://apiportal.ns.nl/docs/services/Places-API/oper
 Not really sure yet how and what I need.  
 But there are in one of the NS API's to find this out.  
 
-
-
-
-
+### Concept main research question & sub question 1
+To give insight into the main research question and the first subquestion I made two different sketches:  
+1. Violin plot  
+2. Radar chart  
+I decided to go with the radar-chart because I think it a better overview of the 3 different layers of data that I want to communicate.  
+  
+#### Violin plot sketch
+The below sketch visualizes the amount of paid and free P+R parking areas in 9 of the Randstad cities.  
+_The data is has been made up just to show an idea of visualization without gathering all data just yet._   
+<img width="600" alt="PR_ViolinPlot" src="https://user-images.githubusercontent.com/55492381/97913625-dd286a00-1d4e-11eb-9dba-f16ad9540dcb.jpg">  
+  
+#### Radar chart
+The below sketch visualizes the total amount and the amount divided between paid and free P+R parking areas in 9 of the Randstad cities.  
+_The data is has been made up just to show an idea of visualization without gathering all data just yet._  
+<img width="600" alt="radarChart" src="https://user-images.githubusercontent.com/55492381/97913296-5ffcf500-1d4e-11eb-8979-aeb40b918462.jpg">  
+  
+### Concept sub question 2
+To answer subquestion 2 about the difference in rates for each P+R I figures a (connected) scatter plot would be a decent visualization. I however made the sketch below connected, but I am not sure yet if that aids the purpose of showing the different rates. I might just go with a normal scatter plot.   
+<img width="600" alt="PR_ScatterPlot" src="https://user-images.githubusercontent.com/55492381/97913931-59bb4880-1d4f-11eb-9545-05b41a88390e.jpg">  
+  
+### Concept sub question 3 & 4
+To show the difference in time to reach their destination I thought a bullet chart would suffice. Adding and comparing makes it quick, easy to see which the best P+R parking area of their destination is. However I didn't add the rate value yet, something to think about later.  
+<img width="600" alt="PR_bulletChart" src="https://user-images.githubusercontent.com/55492381/97914224-db12db00-1d4f-11eb-9599-37f182b28e66.jpg">  
