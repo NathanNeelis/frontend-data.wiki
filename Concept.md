@@ -44,6 +44,7 @@ I decided to go with the radar-chart because I think it a better overview of the
   
 #### Violin plot sketch
 The below sketch visualizes the amount of paid and free P+R parking areas in 9 of the Randstad cities.  
+It was already dark, so I just noticed I used both green and blue colors in the free section. This should all have been green!  
 _The data is has been made up just to show an idea of visualization without gathering all data just yet._   
 <img width="600" alt="PR_ViolinPlot" src="https://user-images.githubusercontent.com/55492381/97913625-dd286a00-1d4e-11eb-9dba-f16ad9540dcb.jpg">  
   
@@ -57,5 +58,5 @@ To answer subquestion 2 about the difference in rates for each P+R I figures a (
 <img width="600" alt="PR_ScatterPlot" src="https://user-images.githubusercontent.com/55492381/97913931-59bb4880-1d4f-11eb-9545-05b41a88390e.jpg">  
   
 ### Concept sub question 3 & 4
-To show the difference in time to reach their destination I thought a bullet chart would suffice. Adding and comparing makes it quick, easy to see which the best P+R parking area of their destination is. However I didn't add the rate value yet, something to think about later.  
+To show the difference in time to reach their destination I thought a bullet chart would suffice. Adding and comparing makes it quick, easy to see which the best P+R parking area of their destination is. However, I didn't add the rate value yet, something to think about later.  
 <img width="600" alt="PR_bulletChart" src="https://user-images.githubusercontent.com/55492381/97914224-db12db00-1d4f-11eb-9599-37f182b28e66.jpg">  
