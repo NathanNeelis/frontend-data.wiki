@@ -10,11 +10,11 @@ I though about a new concept:
 As I was not happy about my first concept, I started looking at the data I had available. I already loaded in some API data from the NS and found there was a lot of information about P+R parking spots. This is where I build my second concept on.  
 My research questions where:  
 > **Main research question: Are at some cities the P+R parking area's more often paid services than in other cities?**  
-> **Sub question 1:** Are there more free P+R parking services outside of the Randstad?  	
-> **Sub question 2:** Are there more paid P+R parking services inside the Randstad than free P+R services?  	
-> **Sub question 3:** Are there more P+R parking area's near cities in the Randstad then there are P+R parking area's near cities outside the Randstad?  	
-> **(Optional) Sub question 4:** Which P+R is the best parking spot for visiting Amsterdam?
-> **(Optional) Sub question 5:** Are P+R parking area's often more paid services in cities where the income of citizens is higher?
+> **Sub question 1:** Are there more free P+R parking services outside of the Randstad?  
+> **Sub question 2:** Are there more paid P+R parking services inside the Randstad than free P+R services?  
+> **Sub question 3:** Are there more P+R parking area's near cities in the Randstad then there are P+R parking area's near cities outside the Randstad?  
+> **(Optional) Sub question 4:** Which P+R is the best parking spot for visiting Amsterdam?  
+> **(Optional) Sub question 5:** Are P+R parking area's often more paid services in cities where the income of citizens is higher?  
 
 And I wanted to create bar charts for the 9 Randstad cities and map out the differences in P+R and also for 9 other cities outside the Randstad. With a second visual a geographical map with the P+R data points if I needed more coding challenge.   
   
