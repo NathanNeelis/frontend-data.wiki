@@ -1,0 +1,20 @@
+[:earth_americas: live website](https://nathanneelis.github.io/functional-programming/)  
+  
+### :cactus: Content
+[:scroll: Debrief](https://github.com/NathanNeelis/frontend-data/wiki/Debrief)  
+[:thought_balloon: Insights](https://github.com/NathanNeelis/frontend-data/wiki/Insights)  
+[:bulb: Concept](https://github.com/NathanNeelis/frontend-data/wiki/concept)  
+[:new: Cleaning](https://github.com/NathanNeelis/frontend-data/wiki/cleaning)  
+
+#### :student: Learning progress
+[:arrow_forward: Arrays & Objects](https://github.com/NathanNeelis/frontend-data/wiki/Arrays-and-objects)  
+[:coffin: Functional programming](https://github.com/NathanNeelis/frontend-data/wiki/Functional-programming)  
+[:school_satchel: Functional patterns](https://github.com/NathanNeelis/frontend-data/wiki/functional-patterns)  
+[:construction: Modules - To do]()  
+
+#### :cinema: Process
+[:mag: Research process](https://github.com/NathanNeelis/frontend-data/wiki/Research-process)  
+  
+#### :link: Code documents
+[:man_technologist: API Dataset code](https://github.com/NathanNeelis/frontend-data/blob/master/js/scriptApi.js)  
+[:man_technologist: Survey data code](https://github.com/NathanNeelis/frontend-datablob/master/js/surveyData_script.js)  
