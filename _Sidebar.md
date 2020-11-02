@@ -17,4 +17,4 @@
   
 #### :link: Code documents
 [:man_technologist: API Dataset code](https://github.com/NathanNeelis/frontend-data/blob/master/js/scriptApi.js)  
-[:man_technologist: Survey data code](https://github.com/NathanNeelis/frontend-datablob/master/js/surveyData_script.js)  
+[:man_technologist: Survey data code](https://github.com/NathanNeelis/frontend-data/blob/master/js/surveyData_script.js)  
