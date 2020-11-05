@@ -46,7 +46,7 @@ I decided to go with the radar-chart because I think it a better overview of the
 The below sketch visualizes the amount of paid and free P+R parking areas in 9 of the Randstad cities.  
 It was already dark, so I just noticed I used both green and blue colors in the free section. This should all have been green!  
 _The data is has been made up just to show an idea of visualization without gathering all data just yet._   
-<img width="600" alt="PR_ViolinPlot" src="https://user-images.githubusercontent.com/55492381/97913625-dd286a00-1d4e-11eb-9dba-f16ad9540dcb.jpg">  
+![PR_Violinplot-digital](https://user-images.githubusercontent.com/55492381/98223078-ea617680-1f51-11eb-8797-5ed6e71e4746.jpg)
   
 #### Radar chart
 The below sketch visualizes the total amount and the amount divided between paid and free P+R parking areas in 9 of the Randstad cities.  
