@@ -59,4 +59,4 @@ To answer subquestion 2 about the difference in rates for each P+R I figures a (
   
 ### Concept sub question 3 & 4
 To show the difference in time to reach their destination I thought a bullet chart would suffice. Adding and comparing makes it quick, easy to see which the best P+R parking area of their destination is. However, I didn't add the rate value yet, something to think about later.  
-<img width="600" alt="PR_bulletChart" src="https://user-images.githubusercontent.com/55492381/97914224-db12db00-1d4f-11eb-9599-37f182b28e66.jpg">  
+![PR_BulletChart-digital](https://user-images.githubusercontent.com/55492381/98228798-63180100-1f59-11eb-9955-1992e18a7abc.jpg)
