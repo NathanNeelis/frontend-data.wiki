@@ -51,7 +51,7 @@ _The data is has been made up just to show an idea of visualization without gath
 #### Radar chart
 The below sketch visualizes the total amount and the amount divided between paid and free P+R parking areas in 9 of the Randstad cities.  
 _The data is has been made up just to show an idea of visualization without gathering all data just yet._  
-<img width="600" alt="radarChart" src="https://user-images.githubusercontent.com/55492381/97913296-5ffcf500-1d4e-11eb-8979-aeb40b918462.jpg">  
+![PR_RadarChart-digitaal](https://user-images.githubusercontent.com/55492381/98220139-2b578c00-1f4e-11eb-8a87-c259ca875acc.jpg)  
   
 ### Concept sub question 2
 To answer subquestion 2 about the difference in rates for each P+R I figures a (connected) scatter plot would be a decent visualization. I however made the sketch below connected, but I am not sure yet if that aids the purpose of showing the different rates. I might just go with a normal scatter plot.   
