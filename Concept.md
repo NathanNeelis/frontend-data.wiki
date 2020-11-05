@@ -55,7 +55,7 @@ _The data is has been made up just to show an idea of visualization without gath
   
 ### Concept sub question 2
 To answer subquestion 2 about the difference in rates for each P+R I figures a (connected) scatter plot would be a decent visualization. I however made the sketch below connected, but I am not sure yet if that aids the purpose of showing the different rates. I might just go with a normal scatter plot.   
-<img width="600" alt="PR_ScatterPlot" src="https://user-images.githubusercontent.com/55492381/97913931-59bb4880-1d4f-11eb-9545-05b41a88390e.jpg">  
+![PR_connectedScatterPlot](https://user-images.githubusercontent.com/55492381/98225913-9c4e7200-1f55-11eb-8a07-095dd27746ee.jpg)
   
 ### Concept sub question 3 & 4
 To show the difference in time to reach their destination I thought a bullet chart would suffice. Adding and comparing makes it quick, easy to see which the best P+R parking area of their destination is. However, I didn't add the rate value yet, something to think about later.  
