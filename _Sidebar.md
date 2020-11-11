@@ -4,7 +4,8 @@
 [:scroll: Debrief](https://github.com/NathanNeelis/frontend-data/wiki/Debrief)  
 [:thought_balloon: Insights](https://github.com/NathanNeelis/frontend-data/wiki/Insights)  
 [:bulb: Concept](https://github.com/NathanNeelis/frontend-data/wiki/concept)  
-[:new: Cleaning](https://github.com/NathanNeelis/frontend-data/wiki/cleaning)  
+[:new: Cleaning & transforming](https://github.com/NathanNeelis/frontend-data/wiki/cleaning)  
+[:new: D3 Visual]()  
 
 #### :student: Learning progress
 [:arrow_forward: Arrays & Objects](https://github.com/NathanNeelis/frontend-data/wiki/Arrays-and-objects)  
