@@ -232,3 +232,289 @@ Yes, it did work! I now had a data array with objects wrapped into 1 object call
 Laurens wrote an awesome function that removes that outer object and returns a nice array with my data. So I re-used his function here.
 After that, I wanted to save my data object into a new JSON file. So I wouldn't have to fetch 405 data points every time I reload my page.
 In the end, I saved this JSON file into a Github Gist so I could fetch the object from there later on.
+  
+Now I can start working with my fetched data object. Time to clean it and transform it into an array of objects I need for my visualization.  
+I want an object with the following keys:  
+* City Name  
+* Description  
+* Capacity  
+
+Starting with the city name I noticed that the city name was noted on two different places and that how one place could have it undefined the other place still might show it. So to gather two arrays with these city names I used the following cleaning and transforming functions:  
+```javascript
+let accessPointDataArray = filterData(prData, 'accessPoints'); // Array with all accesPoint data 
+
+function filterData(dataArray, column) {
+    return dataArray.map(result => result[column]);
+}
+
+```
+So this function returns an array of the column I specify, in this case this is `accessPoints`.  
+```javascript
+(405) [Array(1), Array(1), Array(1), Array(1)
+```
+Unfortunately, it was wrapped in an array, so I had to clean this by writing and using the following function:  
+```javascript
+function removeOuterArray(prData) {
+    return prData.map(result => result[0]);
+}
+```
+this now returned 405 of the following objects:  
+```javascript
+0:
+accessPointAddress: {emailAddresses: Array(1), streetName: "Stationsweg", houseNumber: "36", zipcode: "9901CS", city: "Appingedam", …}
+accessPointLocation: [{…}]
+alias: ""
+isPedestrianEntrance: false
+isPedestrianExit: false
+isVehicleEntrance: true
+isVehicleExit: true
+validityEndOfPeriod: 0
+validityStartOfPeriod: 1433116800
+__proto__: Object
+```
+As you can see, in the accesPointAddress there is a key with the city name in there. That's the key I would like to extract into an array.
+But I ran into an issue with not every data point having the city name defined. I fixed this by using the following function to clean:  
+```javascript
+function fixEmptyValues(prData) {
+    // Create an object with all the keys in it
+    // This will return one object containing all keys the items
+    let obj = prData.reduce((res, item) => ({
+        ...res,
+        ...item
+    }));
+    // console.log('nieuw object', obj);
+
+    // Get those keys as an array
+    let keys = Object.keys(obj);
+    // console.log('all object keys', keys)
+
+    // Create an object with all keys set to the default value ('UNKNOWN')
+    let def = keys.reduce((result, key) => {
+        result[key] = 0;
+        return result;
+    }, {});
+    // console.log('All keys with a UNKOWN value', def);
+
+    // Use object destrucuring to replace all default values with the ones we have
+    let result = prData.map((item) => ({
+        ...def,
+        ...item
+    }));
+
+    // console.log('adds all values that we have to replace the 0 values', result)
+
+    return result
+
+    // CREDITS FOR user184994 @ stackoverflow
+    // AMAZING RESOURCE: https://stackoverflow.com/questions/47870887/how-to-fill-in-missing-keys-in-an-array-of-objects
+}
+```
+Thanks to the resource I got this function working, but instead of replacing all not existing values with `UNKNOWN` I, later on, had to change it to `0` because of the amount of capacities I wanted to add. Still on my To-Do list is to write an extra function that also fixes this issue.  
+  
+I could now extract my data Array with city names. The second city names I want to extract are easier, with the filter data function I reached my key. But I now have two arrays of city names, and I want to combine these into an object. I wrote the following function to transform my data into a single object.  
+``` javascript
+function wrapCity(cityNameOne, cityNameTwo) {
+    let cities = cityNameOne.map((city, index) => {
+        return {
+            cityFirst: city,
+            citySecond: cityNameTwo[index]
+        }
+    });
+
+    return cities
+}
+// RESOURCE https://stackoverflow.com/questions/40539591/how-to-create-an-array-of-objects-from-multiple-arrays
+```
+Now I have an array of objects containing both city names. First step done!  
+Now on to the capacities of these objects..  
+```javascript
+    let prSpecifications = filterData(prData, 'specifications') // all specifications
+    let prSpecificationClean = removeOuterArray(prSpecifications); // all specificiations without the outer array
+    let prSPecificationFixed = fixEmptyValues(prSpecificationClean); // changes empty values to "0" 
+
+
+    let prCapicity = filterData(prSPecificationFixed, 'capacity'); //  Array of capacity for each parking area
+```
+The same steps as gathering the city names, first filtering on the big object file for `specifications`, then removing the outer Array and cleaning the empty values. After that, I could filter again for capacity. I now also have an array with capacities.
+Let's get the description as well! 
+```javascript
+let prDescription = filterData(data, 'description'); // array with descriptions
+```
+The description was not wrapped into other arrays or objects, so easy to extract.  
+I now have:  
+* 1 object with 2 city names  
+* Array with capacities  
+* Array with descriptions  
+The next step is to combine this into 1 object. I did so with the following function:  
+```javascript
+function wrap(city, capacity, description) {
+    let items = city.map((city, index) => {
+        return {
+            description: description[index],
+            cityFirst: city.cityFirst,
+            citySecond: city.citySecond,
+            capacity: capacity[index]
+        }
+    });
+
+    return items
+}
+```
+The object I now have looks like this:  
+```javascript
+0:
+capacity: 150
+cityFirst: "Delft"
+citySecond: "Delft"
+description: "P+R Delft-Zuid (Delft)"
+__proto__: Object
+```
+Since my concept just includes the Randstad cities, for now, I want my array to only have data points for the Randstad Cites.
+Before i st
+I used the following functions for that:  
+```javascript
+function filterRandstad(prData, city) {
+    let randstadData = prData.filter(array => {
+        return array.cityFirst === city || array.citySecond === city; // return array if object city equals the giving city name
+    })
+    return randstadData;
+}
+
+function selectRandstad(objectArray) {
+    let delftCities = filterRandstad(objectArray, 'Delft'); // creates an array with all datapoints for the city 
+    let dordrechtCities = filterRandstad(objectArray, 'Dordrecht'); // creates an array with all datapoints for the city 
+    let leidenCities = filterRandstad(objectArray, 'Leiden'); // creates an array with all datapoints for the city 
+    let zaandamCities = filterRandstad(objectArray, 'Zaandam'); // creates an array with all datapoints for the city 
+    let haarlemCities = filterRandstad(objectArray, 'Haarlem'); // creates an array with all datapoints for the city 
+    let utrechtCities = filterRandstad(objectArray, 'Utrecht'); // creates an array with all datapoints for the city 
+    let denHaagCities = filterRandstad(objectArray, 'Den Haag'); // creates an array with all datapoints for the city 
+    let rotterdamCities = filterRandstad(objectArray, 'Rotterdam'); // creates an array with all datapoints for the city 
+    let amsterdamCities = filterRandstad(objectArray, 'Amsterdam'); // creates an array with all datapoints for the city 
+
+    let randstadCities = [...delftCities, ...dordrechtCities, ...leidenCities, ...zaandamCities, ...haarlemCities, ...utrechtCities, ...denHaagCities, ...rotterdamCities, ...amsterdamCities]
+    // creates a new array that include all arrays for randstad cities
+
+    return randstadCities;
+}
+```
+So the function `filterRandstad` takes 2 arguments. The first one is the data and the second is the name of the city.
+In the second function `selectRandstad` I loop through the data and create 9 arrays for each individual Randstad city. 
+After which I create a new array from all the 9 arrays creating 1 array with 51 objects.  
+But to create a clean array to work with I have to remove the doubles and create an array of unique datapoints.
+```javascript
+function listUnique(rsData) {
+    const uniqueArray = rsData.filter((value, index) => {
+        const keys = JSON.stringify(value);
+        return index === rsData.findIndex(obj => {
+            return JSON.stringify(obj) === keys;
+        });
+    });
+
+    return uniqueArray;
+
+    // Thanks to Eydrian @ stackoverflow
+    // Resource: https://stackoverflow.com/questions/2218999/remove-duplicates-from-an-array-of-objects-in-javascript
+
+}
+```
+I now have an array with 50 unique objects for all P+R Parking areas in the Randstad.
+But in my object there are still 2 city names, I am going to transform that into 1 city name.  
+```javascript
+function combineData(rsData, city) {
+    let cleanData = rsData.map((data) => {
+        if (data.cityFirst === city || data.citySecond === city) {
+            // console.log('i am looking for', city)
+            return {
+                description: data.description,
+                city: city, // REPLACES cityFirst and citySecond FOR CITY: CITY
+                capacity: data.capacity // ADDS THE CAPACITY
+            }
+        } else if (data.city != undefined) {
+            return {
+                description: data.description,
+                city: data.city, // CHECKS IF DATA.CITY ALREADY EXIST, IF SO RETURNS THE SAME DATA.
+                capacity: data.capacity // ADDS CAPACITY
+            }
+        } else return { // IF THE ABOVE STATEMENT IS NOT SO, THEN RETURN THE SAME OBJECT AS BEFORE.
+            description: data.description,
+            cityFirst: data.cityFirst,
+            citySecond: data.citySecond,
+            capacity: data.capacity
+        }
+    })
+    return cleanData;
+
+    // DIT KAN WAARSCHIJNLIJK NOG WEL MOOIER MET EEN ARRAY VAN RANDSTAD CITIES DIE HIER LOOPT. MISSCHIEN VOOR LATER.
+}
+
+function cleanRandStadData(rsData) {
+    let delftClean = combineData(rsData, 'Delft'); 
+    let dordrechtClean = combineData(delftClean, 'Dordrecht'); 
+    let leidenClean = combineData(dordrechtClean, 'Leiden'); 
+    let zaandamClean = combineData(leidenClean, 'Zaandam'); 
+    let haarlemClean = combineData(zaandamClean, 'Haarlem'); 
+    let utrechtClean = combineData(haarlemClean, 'Utrecht'); 
+    let denHaagClean = combineData(utrechtClean, 'Den Haag'); 
+    let rotterdamClean = combineData(denHaagClean, 'Rotterdam');
+    let amsterdamClean = combineData(rotterdamClean, 'Amsterdam'); 
+    // Returns Array with objects that combines both citynames to this cityname and adds it to the previous array.
+
+    let cleanData = [...amsterdamClean]; // creates a new array with all objects from above.
+    let fixedCleanData = fixDescription(cleanData); // if description is undefined it sets the description as P+R + city name.
+
+    return fixedCleanData;
+}
+```
+The function `combineData` takes two arguments, the data and the city. If the city name in the argument equals the city name in either on of the two in the object it returns the city key value now as the argument city. If it does not equal the city name it returns the old object as was.  
+  
+I now have a clean and transformed data array of 50 objects that look like this:  
+```javascript
+capacity: 150
+city: "Delft"
+description: "P+R Delft-Zuid (Delft)"
+```
+This data can be used for my visualization.  
+  
+For my interaction in the data visualization, I want to show the 9 Randstad cities with a total amount of parking spaces.  
+I got this data transformed by the following function:  
+```Javascript
+export function combineDoubleCities(rsData) {
+    let arr = rsData,
+        result = [];
+
+    arr.forEach(function (a) {
+        if (!this[a.city]) { // if the city name is not in the array yet, continue
+            this[a.city] = { // create new object
+                description: a.city, // Quickfix for showing right cityname at datavis. should be description normally
+                city: a.city, // city name is city out of previous object
+                capacity: 0 // sets capacity to starting point of 0
+            };
+            result.push(this[a.city]); // push object to new array
+        }
+        this[a.city].capacity += a.capacity; // adds the capacity
+    }, Object.create(null));
+
+    return result;
+
+    // WINNING RESOURCE: https://stackoverflow.com/questions/38294781/how-to-merge-duplicates-in-an-array-of-objects-and-sum-a-specific-property
+    // RESOURCE: https://stackoverflow.com/questions/60036060/combine-object-array-if-same-key-value-in-javascript
+}
+```
+By using this function I have a new array with only 9 objects with the total amount of parking spaces
+```javascript
+0: {description: "P+R Delft-Zuid (Delft)", city: "Delft", capacity: 150}
+1: {description: "P+R Energiehuis (Dordrecht)", city: "Dordrecht", capacity: 150}
+2: {description: "P+R Station Leiden Lammenschans (Leiden)", city: "Leiden", capacity: 636}
+3: {description: "P+R Zaandam", city: "Zaandam", capacity: 119}
+4: {description: "P+R Station Haarlem Spaarnwoude (Haarlem)", city: "Haarlem", capacity: 152}
+5: {description: "P+R Papendorp", city: "Utrecht", capacity: 4675}
+6: {description: "P+R Terrein Leidschenveen (Den Haag)", city: "Den Haag", capacity: 1929}
+7: {description: "P+R Hoogvliet (Rotterdam)", city: "Rotterdam", capacity: 7622}
+8: {description: "P+R Bos en Lommer (Amsterdam)", city: "Amsterdam", capacity: 3380}
+```
+
+
+
+
+
+
