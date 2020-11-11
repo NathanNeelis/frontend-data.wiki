@@ -3,11 +3,11 @@ My goal is to clean data to useful arrays of data.
 At the start, I used the survey data from the datavis course.   
 Further in my progress, I start cleaning data from the RDW API's.  
 
-### Content
+### Index
 [Survey data column: Aantal glazen water per dag](https://github.com/NathanNeelis/frontend-data/wiki/cleaning#survey-data-column-aantal-glazen-water-per-dag)  
 [Survey data column: Kleur ogen](https://github.com/NathanNeelis/frontend-data/wiki/cleaning#survey-data-column-oog-kleur)  
-[RDW data: ...]()  
-_Cleaning RDW data or other data from API's will be added later on_
+[Cleaning & Transforming NS API datasets](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-&-Transforming#cleaning-ns-api-dataset)  
+[Cleaning & Transforming NPR open data](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-&-Transforming#cleaning-npr-dataset)
 
 ## Survey data column: Aantal glazen water per dag
 Because my coding skills are still a bit rusty, I started off with an easy data column to clean.  
