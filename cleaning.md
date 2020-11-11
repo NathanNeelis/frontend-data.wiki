@@ -144,5 +144,91 @@ Resource: https://github.com/marcoFijan/functional-programming/blob/bfa470db102b
 So after all my data cleaning I still have 93 entry points. But there are still 2 data points not valid.  
 One is a combination of color code and color name.  
 The other is an RGB entry point.  
-At this point, the course advances toward the RDW datasets, and for now I decided to move on.  
+At this point, the course advances toward the RDW datasets, and for now I decided to move on. 
 
+## Cleaning NS API dataset
+
+## Cleaning NPR dataset
+Opening the NPR dataset, it contains around 8000 entries of the following objects:  
+```javascript
+  "ParkingFacilities": [
+    {
+      "name": "P+R Station Appingedam (Appingedam)",
+      "identifier": "fc749565-1fe9-42f0-920a-3b4e718d62f9",
+      "staticDataUrl": "https://npropendata.rdw.nl//parkingdata/v2/static/fc749565-1fe9-42f0-920a-3b4e718d62f9",
+      "limitedAccess": false,
+      "staticDataLastUpdated": 1601717435
+    },
+```
+As my concept involves P+R data, I can easily filter on the name to get a new array of P+R parking facilities.  
+I noticed when trying to filter that I got an error because there are one or more objects without a name key in the object.  
+I removed these objects by using the following code:  
+This is not best practice, and later on, I change missing data to 'UNKOWN'.  
+```javascript
+function removeNoName(allData) {
+    let newArray = allData.filter(obj => Object.keys(obj).includes("name"));
+    return newArray
+}
+Resource: https://stackoverflow.com/questions/51367551/how-to-remove-object-from-array-if-property-in-object-do-not-exist
+```
+
+Now I can filter for P+R parking areas by using the following code:  
+```javascript
+function filterPrParking(allData) {
+    let substring = 'P+R';
+    let prParkingArray = [];
+    for (let i = 0; i < allData.length; i++) {
+        if (allData[i].name.indexOf(substring) !== -1) {
+            prParkingArray.push(allData[i])
+        }
+    }
+    return prParkingArray;
+}
+``` 
+This function filtered overall object names and went looking for object names containing 'P+R' in the name.  
+This returned an array of 405 objects. So down from 8k to 405.
+
+In the online courses, someone noticed that the identifier in the object is the last part of the unique URL to fetch all data.  
+So I had to filter out an array of all identifiers. I did so with the following code:  
+```javascript
+function filterID(prData) {
+    return prData.map(prParkingData => prParkingData.identifier) // returns array with PR parking ID's
+}
+```
+The next step was to create all URLs to start fetching.  
+Setting up a base URL where I could paste the identifier after so I had a fetchable URL in `promiseAllPr`  
+This gave me an Array of about 405 promises that are about to fetch  
+Credits for my teacher Laurens for showing us how in [this example](https://vizhub.com/Razpudding/c5c7d502bd4346f3bd25edfc043ec655?edit=files&file=index.js)
+``` javascript
+const endpointNPR = 'https://npropendata.rdw.nl/parkingdata/v2/';
+const baseURL = endpointNPR + 'static/';
+
+const promiseAllPr = makeURLs(baseURL, prParkingIDs);
+
+function makeURLs(baseURL, IDs) {
+    return IDs.map(id => getData(baseURL + id))
+}
+
+async function getData(url) {
+    const response = await fetch(url);
+    const data = await response.json();
+    return data;
+}
+
+```
+So now I have an array with a lot of promises about to fire.  
+I noticed my teacher (Laurens) got rate-limited on 429 fetches and I had to make 405, so would it work?  
+```javascript
+const wrappedData = await Promise.all(promiseAllPr)
+const prDataArray = unwrapData(wrappedData);
+
+function unwrapData(wrappedData) {
+    return wrappedData.map(item => item.parkingFacilityInformation)
+}
+
+fs.writeFileSync('./result.json', JSON.stringify(prDataArray, null, 4));
+```
+Yes, it did work! I now had a data array with objects wrapped into 1 object called `parkingFacilityInformation`.  
+Laurens wrote an awesome function that removes that outer object and returns a nice array with my data. So I re-used his function here.
+After that, I wanted to save my data object into a new JSON file. So I wouldn't have to fetch 405 data points every time I reload my page.
+In the end, I saved this JSON file into a Github Gist so I could fetch the object from there later on.
