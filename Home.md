@@ -1,18 +1,19 @@
 Welcome to my Wiki!  
 Here you can read all about my progress during the data visualization tech track!  
-Check out the live website: [:earth_americas: live website](https://nathanneelis.github.io/functional-programming/)  
+Check out the live website: [:earth_americas: live website](https://nathanneelis.github.io/frontend-data/index.html)  
   
-### :cactus: Content
+### :cactus: Assignment
 [:scroll: Debrief](https://github.com/NathanNeelis/frontend-data/wiki/Debrief)  
 [:thought_balloon: Insights](https://github.com/NathanNeelis/frontend-data/wiki/Insights)  
 [:bulb: Concept](https://github.com/NathanNeelis/frontend-data/wiki/concept)  
-[:new: Cleaning](https://github.com/NathanNeelis/frontend-data/wiki/cleaning)  
 
 #### :student: Learning progress
 [:arrow_forward: Arrays & Objects](https://github.com/NathanNeelis/frontend-data/wiki/Arrays-and-objects)  
 [:coffin: Functional programming](https://github.com/NathanNeelis/frontend-data/wiki/Functional-programming)  
 [:school_satchel: Functional patterns](https://github.com/NathanNeelis/frontend-data/wiki/functional-patterns)  
-[:construction: Modules - To do]()  
+[:construction: Modules](https://github.com/NathanNeelis/frontend-data/wiki/Modules)  
+[:new: Cleaning & transforming](https://github.com/NathanNeelis/frontend-data/wiki/cleaning)  
+[:thermometer: D3 Visual]()  
 
 #### :cinema: Process
 [:mag: Research process](https://github.com/NathanNeelis/frontend-data/wiki/Research-process)  
