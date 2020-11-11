@@ -17,5 +17,6 @@
 [:mag: Research process](https://github.com/NathanNeelis/frontend-data/wiki/Research-process)  
   
 #### :link: Code documents
-[:man_technologist: API Dataset code](https://github.com/NathanNeelis/frontend-data/blob/master/js/scriptApi.js)  
+[:man_technologist: NPR API Dataset code](https://github.com/NathanNeelis/frontend-data/blob/master/js/npr_api.js)  
+[:man_technologist: NS API Dataset code](https://github.com/NathanNeelis/frontend-data/blob/master/js/ns_api.js)  
 [:man_technologist: Survey data code](https://github.com/NathanNeelis/frontend-data/blob/master/js/surveyData_script.js)  
