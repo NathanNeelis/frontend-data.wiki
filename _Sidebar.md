@@ -9,7 +9,7 @@
 [:arrow_forward: Arrays & Objects](https://github.com/NathanNeelis/frontend-data/wiki/Arrays-and-objects)  
 [:coffin: Functional programming](https://github.com/NathanNeelis/frontend-data/wiki/Functional-programming)  
 [:school_satchel: Functional patterns](https://github.com/NathanNeelis/frontend-data/wiki/functional-patterns)  
-[:construction: Modules - To do]()  
+[:construction: Modules](https://github.com/NathanNeelis/frontend-data/wiki/Modules)  
 [:new: Cleaning & transforming](https://github.com/NathanNeelis/frontend-data/wiki/cleaning)  
 [:thermometer: D3 Visual]()  
 
