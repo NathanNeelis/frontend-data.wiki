@@ -5,38 +5,35 @@ But there is another group, these are the people that want to travel by train, b
 
 ### Research questions
 
-**Main research question: Are all Randstad cities providing P+R parking areas?**  
+**Main research question: Which city uses the Park and Ride parking areas the most to keep cars from their city center?**
+> Assumption: My guess would be that Amsterdam would be using the P+R facilities the most because of the environmental zone (milieuzone).  
+
+**Sub question 1:** Are all Randstad cities providing P+R parking areas?   
 > Assumption: I assume that all Randstad cities have P+R parking areas because it's such a good option to get people to leave their car and don't overcrowd the city center with vehicles.  
 
-**Sub question 1:** What about cities outside of the Randstad?  
+**Sub question 2:** What about cities outside of the Randstad?  
 > Assumption: I assume that some of the bigger cities outside of the Randstad will have P+R parking places, also for their train stations. I think it also depends on how much parking space there is at the train stations itself and if the city centers try to ward off cars.  
 
-**Sub question 2:** Is there a difference in rate for the Randstad cites and outside?   
+**Sub question 3:** Is there a difference in rate for the Randstad cites and outside?  
 > Assumption: I think the P+R services are more often paid than free in the Randstad and often more free than paid outside of the Randstad. But I also think that although it probably is paid inside the Randstad, there are more special offers or arrangements with public transport.  
   
-#### Long stretch goals:   
-**Sub question 3:** How long does it take to reach the train stations from a P+R?  
+**Sub question 4:** How long does it take to reach your destination from the P+R? 
 > Assumption: I'm interested to find out which is the best P+R near a city to reach the train station, but also I'm interested if the rate is higher because of its better location.  
 
-**Sub question 4:** How long does it take to reach the city center from a P+R?  
-> Assumption: I'm interested to find out which is the best P+R near a city to reach the city center, but also I'm interested if the rate is higher because of its better location.  
+
 
 ### Which data do I need?
-**P+R parking areas PAID**  
-Variables: location (city), NS station code, regular day rate, Public transport day rate  
-Dataset: [NS API - P+R locations](https://apiportal.ns.nl/docs/services/Places-API/operations/autoSuggest)  
+[NPR open dataset: parking data v2](https://npropendata.rdw.nl/parkingdata/v2/)  
+This dataset is a pack of URL's to specific datasets about each parking area.  
+I filtered this dataset on all parking areas that had "P+R" in their name.  
+These were 405 results from which I fetched the data and saved it into a [Github Gist](https://gist.githubusercontent.com/NathanNeelis/b28e16c0433b12da6bc716b276901ae9/raw/402754fa45924af802d06c5672043153bb990d5b/NPR_park_and_ride).  
+The interesting variables in these specific datasets are:  
+* Description - _Name of the parking area_    
+* Accespoint address city - _city of the parking area_  
+* Operator name - _Also name of the city, in case the accespoint data is invalid_  
+* Specifications capacity - _Amount of parking spaces_  
+* Rates - _there is information about the rates of the facilities, but it's hard to get_
 
-**P+R parking areas FREE**  
-Variables: location (city), NS station code  
-Dataset: [NS API - P+R locations](https://apiportal.ns.nl/docs/services/Places-API/operations/autoSuggest)  
-
-**NS station locations**  
-Variables: location, NS Station code  
-Dataset: [NS API - Places](https://apiportal.ns.nl/docs/services/Places-API/operations/autoSuggest)   
-
-**Travel distance to location**  
-Not really sure yet how and what I need.  
-But there are in one of the NS API's to find this out.  
 
 ### Concept main research question & sub question 1
 To give insight into the main research question and the first subquestion I made two different sketches, a violin plot and a radar chart.  
