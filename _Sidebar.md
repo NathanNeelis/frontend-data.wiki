@@ -1,4 +1,4 @@
-[:earth_americas: live website](https://nathanneelis.github.io/functional-programming/)  
+[:earth_americas: live website](https://nathanneelis.github.io/frontend-data/index.html)  
   
 ### :cactus: Assignment
 [:scroll: Debrief](https://github.com/NathanNeelis/frontend-data/wiki/Debrief)  
