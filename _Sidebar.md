@@ -1,17 +1,17 @@
 [:earth_americas: live website](https://nathanneelis.github.io/functional-programming/)  
   
-### :cactus: Content
+### :cactus: Assignment
 [:scroll: Debrief](https://github.com/NathanNeelis/frontend-data/wiki/Debrief)  
 [:thought_balloon: Insights](https://github.com/NathanNeelis/frontend-data/wiki/Insights)  
 [:bulb: Concept](https://github.com/NathanNeelis/frontend-data/wiki/concept)  
-[:new: Cleaning & transforming](https://github.com/NathanNeelis/frontend-data/wiki/cleaning)  
-[:new: D3 Visual]()  
 
 #### :student: Learning progress
 [:arrow_forward: Arrays & Objects](https://github.com/NathanNeelis/frontend-data/wiki/Arrays-and-objects)  
 [:coffin: Functional programming](https://github.com/NathanNeelis/frontend-data/wiki/Functional-programming)  
 [:school_satchel: Functional patterns](https://github.com/NathanNeelis/frontend-data/wiki/functional-patterns)  
 [:construction: Modules - To do]()  
+[:new: Cleaning & transforming](https://github.com/NathanNeelis/frontend-data/wiki/cleaning)  
+[:thermometer: D3 Visual]()  
 
 #### :cinema: Process
 [:mag: Research process](https://github.com/NathanNeelis/frontend-data/wiki/Research-process)  
