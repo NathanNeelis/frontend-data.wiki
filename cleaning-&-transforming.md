@@ -146,7 +146,106 @@ One is a combination of color code and color name.
 The other is an RGB entry point.  
 At this point, the course advances toward the RDW datasets, and for now I decided to move on. 
 
-## Cleaning NS API dataset
+## Cleaning NS API dataset 
+> I started off by working with this dataset, however later on I noticed all P+R data was inconclusive because for example the city Amsterdam had only 1 or 2 P+R facilities while this should be more near the 10. That's when I decided to look for another API. Which turned out to be the NPR open dataset.  
+But the work I did on the NS dataset is described below:  
+The NS dataset has a massive amount of data. Opening the API shows me 287 different datasets. 
+The ones that are interesting are:  
+```javascript
+0: {type: "stationV2", name: "Stations", identifiers: Array(0), locations: Array(150), open: "Unknown", …}
+4: {type: "stationfacility", name: "P+R betaald", identifiers: Array(1), categories: Array(2), locations: Array(60), …}
+13: {type: "stationfacility", name: "P+R gratis", identifiers: Array(1), categories: Array(2), locations: Array(150), …}
+```
+The first one [0] is the dataset with all information about all train stations connected to 'De Nederlandse Spoorwegen'.  
+Using the filterData function I got a lot of nested information into arrays like this:  
+```javascript
+function filterData(dataArray, column) {
+    return dataArray.map(result => result[column]);
+}
+
+let trainStationName = filterData(trainStation, 'name'); // Name of the train station
+let trainStationCode = filterData(trainStation, 'stationCode'); // Unique code for each train station
+
+// location train station
+let trainStationLongitudeArray = filterData(trainStation, 'lng'); // longitude train station
+let trainStationLatitudeArray = filterData(trainStation, 'lat'); // latitude train station
+let trainStationLocation = latLongCombine(trainStationLatitudeArray, trainStationLongitudeArray);
+
+let trainStationCountry = filterData(trainStation, 'land');
+let trainStationNL = filterCountryNL(trainStation); // all stations based in NL
+```
+To combine the longitude and latitude I used the following function:  
+```javascript
+function latLongCombine(latitudeArray, longitudeArray) {
+    let locationArray = latitudeArray.map(function (latitude, index) {
+        return [latitude, longitudeArray[index]];
+    });
+    return locationArray;
+
+}
+// Combining lat + long array
+//Resource: https://stackoverflow.com/questions/47235728/how-to-merge-two-arrays-with-latitudes-and-longitudes-to-display-markers
+```
+
+Filtering out the trainstations in the Netherlands 
+```javascript
+function filterCountryNL(stations) {
+    let countryNL = stations.filter(function (stationArray) {
+        return stationArray.land === 'NL';
+    })
+    return countryNL;
+}
+```
+After gathering all that information into new arrays I got to work with the P+R parking datasets.
+I gathered a lot of data arrays as shown below. I didnt start yet with transforming it for visualization.  
+```javascript
+       let prPaid = nsData[4].locations; // all PR paid location data
+
+        // PR Name
+        let prPaidName = filterData(prPaid, 'name'); // Name of the PR parking area
+
+        // PR station code
+        let prPaidStationCode = filterData(prPaid, 'stationCode'); // refers to closest train station
+
+        // PR paid location data
+        let prPaidLongitudeArray = filterData(prPaid, 'lng'); // longitude PR parking area
+        let prPaidLatitudeArray = filterData(prPaid, 'lat'); // latitude PR parking area
+        let prPaidLocation = latLongCombine(prPaidLatitudeArray, prPaidLongitudeArray); // Array of lat + long combined
+        let prPaidCity = filterData(prPaid, 'city'); // All city names
+        let prPaidCityClean = removeEmptySlots(prPaidCity); // all city names with empty slots removed
+
+        // PR paid rates
+        let prPaidRates = filterData(prPaid, 'extra'); // ALL rates: Day rate regular, Hour rate regular, Day rate train passenger. + Total amount parking spaces
+        let prPaidRegularDayRate = filterData(prPaidRates, 'Dagtarief regulier'); // Day rate regular parking
+        let prPaidRegularHourRate = filterData(prPaidRates, 'Uurtarief regulier'); // Hourly rate regular parking
+        let prPaidTrainPassengerRate = filterData(prPaidRates, 'Dagtarief treinreiziger'); // Day rate for a train passenger
+
+        // PR parking spaces
+        let prPaidTotalParkingSpots = filterData(prPaidRates, 'Aantal parkeerplaatsen'); // Total amount of parking spots in the PR parking area
+
+        // ------------- PR FREE PARKING AREAS ------------- ------------- ------------- ------------- ------------- ------------- ------------- 
+        let prFree = nsData[13].locations; // all PR paid location data
+
+        // PR Name
+        let prFreeName = filterData(prFree, 'name'); // Name of the PR parking area
+
+
+        // PR station code
+        let prFreeStationCode = filterData(prFree, 'stationCode'); // refers to closest train station
+
+        // PR paid location data
+        let prFreeLongitudeArray = filterData(prFree, 'lng'); // longitude PR parking area
+        let prFreeLatitudeArray = filterData(prFree, 'lat'); // latitude PR parking area
+        let prFreeLocation = latLongCombine(prFreeLatitudeArray, prFreeLongitudeArray); // Array of lat + long combined
+        let prFreeCity = filterData(prFree, 'city'); // All city names
+        let prFreeCityClean = removeEmptySlots(prFreeCity); // all city names with empty slots removed
+
+        // PR parking spaces
+        let prFreeExtra = filterData(prFree, 'extra');
+        let prFreeTotalParkingSpots = filterData(prFreeExtra, 'Aantal parkeerplaatsen'); // Total amount of parking spots in the PR parking area
+```
+
+
 
 ## Cleaning NPR dataset
 Opening the NPR dataset, it contains around 8000 entries of the following objects:  
