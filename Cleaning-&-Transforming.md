@@ -376,8 +376,9 @@ I want an object with the following keys:
     description: "P+R Station Appingedam (Appingedam)"
     capacity: 22
 }
-``` 
-
+```
+   
+### Start transforming the data
 Starting with the city name I noticed that the city name was noted on two different places and that how one place could have it undefined the other place still might show it. So to gather two arrays with these city names I used the following cleaning and transforming functions:  
 ```javascript
 let accessPointDataArray = filterData(prData, 'accessPoints'); // Array with all accesPoint data 
@@ -398,7 +399,7 @@ function removeOuterArray(prData) {
 }
 ```
   
-### this returned 405 of the following objects:  
+### This returned 405 of the following objects:  
 ```javascript
 0:
 accessPointAddress: {emailAddresses: Array(1), streetName: "Stationsweg", houseNumber: "36", zipcode: "9901CS", city: "Appingedam", …}
