@@ -5,8 +5,15 @@
 <img width="500" alt="BC_example_barchart_Curran" src="https://user-images.githubusercontent.com/55492381/98918264-b0522080-24cd-11eb-823c-ae7407e691bd.png">
 <img width="500" alt="Schermafbeelding 2020-11-12 om 13 33 30" src="https://user-images.githubusercontent.com/55492381/98940695-a93a0b00-24eb-11eb-9f87-f7439f6b6b61.png">
 
+## Index
+[bar chart anatomy](https://github.com/NathanNeelis/frontend-data/wiki/Visual#bar-chart-anatomy)  
+[D3 scales](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-scales)  
+[D3 axis](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-axis)  
+[D3 bars](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-bars)  
+[D3 update](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-update)  
+[My D3 process](https://github.com/NathanNeelis/frontend-data/wiki/Visual#my-d3-process) - Recommondation to read!  
 
-### Bar chart anatomy
+## Bar chart anatomy
 My bar chart is created by four different components
 * Scales
 * Axis
@@ -37,12 +44,8 @@ async function makeVisualization() {
 I created a function setupScales to set up my scales for my bar chart.  
 It creates a width and height for my bar chart according to the data input.  
 A scale works with a domain and a range.  
-#### domain
-The domain is the scale on which the data operates.  
-
-#### range
-The range is the scale of the visual on the screen.
-
+**Domain:** The domain is the scale on which the data operates.  
+**Range:** The range is the scale of the visual on the screen.  
 To visualize this, there is an image in Currans tutorials that explains how this scaling works for a linear scale:  
 <img width="500" alt="Schermafbeelding 2020-11-12 om 13 42 45" src="https://camo.githubusercontent.com/37e9c4dbe6f74a45ec7521fd27c7acadedefd85a4966ebb6ba5be1b67e33030a/68747470733a2f2f7577646174612e6769746875622e696f2f64332d7475746f7269616c732f696d672f64337363616c65312e706e67">
 
@@ -168,7 +171,7 @@ export function drawBars(data){
 ## D3 update
 This is where the data join states update and exit come in.
 
-#### update
+#### Update
 In the update, there are existing dom elements that correspond to the data elements I have. Here we just change the data that we put in there on the enter data join state. So if we have not enough dom elements the enter state makes them for us to fit our new updated data. And if there are too many elements, thats where the exit state comes in.
 
 #### Exit
