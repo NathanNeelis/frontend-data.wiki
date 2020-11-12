@@ -22,7 +22,26 @@ But after getting feedback from Gijs, I noticed he was fairly positive about my 
 
 This has cost me way too much time pondering over which research I should be doing. I made my decision now, although it's already Friday and today are the feedback sessions of the first course.  
 
-### Research concept 1.2 - final
+### Research concept 1.2
 My final decision is that I am going to look at parking area's near train stations and see how they support electric charge and disabled parking spots. Also I am going to look at the distribution of the OV-Fiets at parking area's. Including the P+R parking area's from the NS API, that possibly do not have information about electric charging areas and disabled parking spots. I will visualize a geographical map with these datapoints in there.
 
 <img width="786" alt="Schermafbeelding 2020-10-30 om 10 39 43" src="https://user-images.githubusercontent.com/55492381/97689670-3cab1f00-1a9c-11eb-959a-346a6e9398c9.png">
+
+### Research concept 1.3
+So after a talk with my teacher Laurens I decided to focus on the P+R parking areas. And I want to find out how many P+R parking facilities there are in the Randstad and outside of the Randstad. Maybe find out how many are paid and how many are free, and how much the paid P+R's actually cost. As a long stretch goal, it would be really awesome to visualize how long it takes to reach your destiny from a specific PR parking area. Below here are some of my sketches for my concept.  
+  
+![PR_Violinplot-digital](https://user-images.githubusercontent.com/55492381/98223078-ea617680-1f51-11eb-8797-5ed6e71e4746.jpg)  
+![PR_RadarChart-digitaal](https://user-images.githubusercontent.com/55492381/98220139-2b578c00-1f4e-11eb-8a87-c259ca875acc.jpg)  
+![PR_connectedScatterPlot](https://user-images.githubusercontent.com/55492381/98225913-9c4e7200-1f55-11eb-8a07-095dd27746ee.jpg)  
+![PR_BulletChart-digital](https://user-images.githubusercontent.com/55492381/98228798-63180100-1f59-11eb-9955-1992e18a7abc.jpg)  
+
+### Research concept 1.4 after feedback Volkskrant
+[My presentation can be seen here]()  
+My feedback from Joris was that he was very satisfied with my concept, but out of a journalistic point of view, he would like to see my concept and research coming to a conclusion. So for example, city X is very hard to reach by using P+R parking facilities.  
+  
+The feedback I got from Laurens was that it might be worth it to look for numbers for the total amount of parking spaces instead of just look at how many parking facilities.  
+
+So my concept has been adjusted to looking at total parking spaces and I am now looking for how well you can reach the city by using the P+R parking facilities by looking at how may parking spaces there are available for each city.  
+
+
+
