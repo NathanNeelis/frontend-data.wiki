@@ -42,6 +42,6 @@ My feedback from Joris was that he was very satisfied with my concept, but out o
 The feedback I got from Laurens was that it might be worth it to look for numbers for the total amount of parking spaces instead of just look at how many parking facilities.  
 
 So my concept has been adjusted to looking at total parking spaces and I am now looking for how well you can reach the city by using the P+R parking facilities by looking at how may parking spaces there are available for each city.  
-
-
+  
+![final concept](https://user-images.githubusercontent.com/55492381/98954775-70576180-24fe-11eb-842d-d29f06e66d6a.gif)
 
