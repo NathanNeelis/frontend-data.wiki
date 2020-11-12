@@ -6,16 +6,15 @@ Check out the live website: [:earth_americas: live website](https://nathanneelis
 [:scroll: Debrief](https://github.com/NathanNeelis/frontend-data/wiki/Debrief)  
 [:thought_balloon: Insights](https://github.com/NathanNeelis/frontend-data/wiki/Insights)  
 [:bulb: Concept](https://github.com/NathanNeelis/frontend-data/wiki/concept)  
+[:clipboard: Presentation Volkskrant](https://github.com/NathanNeelis/frontend-data/blob/master/concept/presentatie.pdf)   
 
-#### :student: Learning progress
+#### :student: Learning progress & Process
 [:arrow_forward: Arrays & Objects](https://github.com/NathanNeelis/frontend-data/wiki/Arrays-and-objects)  
 [:coffin: Functional programming](https://github.com/NathanNeelis/frontend-data/wiki/Functional-programming)  
 [:school_satchel: Functional patterns](https://github.com/NathanNeelis/frontend-data/wiki/functional-patterns)  
 [:construction: Modules](https://github.com/NathanNeelis/frontend-data/wiki/Modules)  
 [:new: Cleaning & transforming](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-&-Transforming)  
-[:thermometer: D3 Visual](https://github.com/NathanNeelis/frontend-data/wiki/Visual)
-
-#### :cinema: Process
+[:thermometer: D3 Visualization](https://github.com/NathanNeelis/frontend-data/wiki/D3-Visualization)  
 [:mag: Research process](https://github.com/NathanNeelis/frontend-data/wiki/Research-process)  
   
 #### :link: Code documents
