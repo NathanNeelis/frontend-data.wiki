@@ -197,7 +197,7 @@ function filterCountryNL(stations) {
 }
 ```
 After gathering all that information into new arrays I got to work with the P+R parking datasets.
-I gathered a lot of data arrays as shown below. I didnt start yet with transforming it for visualization.  
+I gathered a lot of data arrays as shown below. I didn't start yet with transforming it for visualization.  
 ```javascript
        let prPaid = nsData[4].locations; // all PR paid location data
 
@@ -244,7 +244,35 @@ I gathered a lot of data arrays as shown below. I didnt start yet with transform
         let prFreeExtra = filterData(prFree, 'extra');
         let prFreeTotalParkingSpots = filterData(prFreeExtra, 'Aantal parkeerplaatsen'); // Total amount of parking spots in the PR parking area
 ```
+### How my data looks like after cleaning and transforming
+Keep in mind that I worked this to the point that I had all my data in individual arrays. I only transformed the location into an object. After that I quit working on this dataset.  
 
+> **Station data**
+> ```
+> let trainStationName = Array with transtation names (150 in total)
+> let trainStationCode = Array with station codes (150 in total)
+> let trainStationLocation = Array with objects with 2 keys (longitude and latitude) (150 in total)
+> let trainStationNL = Array with objects with all trainstations in the Netherlands (106 in total)
+> ```
+> **P+R Paid data**
+> ```
+> let prPaid = Array with all P+R locations that are paid (60 in total)
+> let prPaidName = Array with names of the P+R paid locations (60 in total)
+> let prPaidLocation = Array with objects with 2 keys (longitude and latitude)(60 in total)
+> let prPaidCity = Array with city names of the P+R (60 in total)
+> let prPaidRegularDayRate = Array with Day rate regular parking
+> let prPaidRegularHourRate = Array with Hourly rate regular parking
+> let prPaidTrainPassengerRate = Arrahy with Day rate for a train passenger
+> let prPaidTotalParkingSpots = Array with Total amount of parking spots in the PR parking area
+> ```
+> **P+R free data**
+> ```
+> let prFree = Array with all P+R locations that are free (150 in total)
+> let prFreeName = Array with names of the P+R free locations (150 in total)
+> let prFreeLocation = Array with objects with 2 keys (longitude and latitude)(150 in total)
+> let prFreeCity = Array with city names of the P+R (150 in total)
+> let prFreeTotalParkingSpots = Array with Total amount of parking spots in the PR parking area
+> ```
 
 
 ## Cleaning NPR dataset
@@ -259,6 +287,7 @@ Opening the NPR dataset, it contains around 8000 entries of the following object
       "staticDataLastUpdated": 1601717435
     },
 ```
+### Fetching the 'real' data
 As my concept involves P+R data, I can easily filter on the name to get a new array of P+R parking facilities.  
 I noticed when trying to filter that I got an error because there are one or more objects without a name key in the object.  
 I removed these objects by using the following code:  
@@ -285,7 +314,7 @@ function filterPrParking(allData) {
 }
 ``` 
 This function filtered overall object names and went looking for object names containing 'P+R' in the name.  
-This returned an array of 405 objects. So down from 8k to 405.
+> This returned an array of 405 objects. So down from 8k to 405.
 
 In the online courses, someone noticed that the identifier in the object is the last part of the unique URL to fetch all data.  
 So I had to filter out an array of all identifiers. I did so with the following code:  
@@ -330,13 +359,24 @@ fs.writeFileSync('./result.json', JSON.stringify(prDataArray, null, 4));
 Yes, it did work! I now had a data array with objects wrapped into 1 object called `parkingFacilityInformation`.  
 Laurens wrote an awesome function that removes that outer object and returns a nice array with my data. So I re-used his function here.
 After that, I wanted to save my data object into a new JSON file. So I wouldn't have to fetch 405 data points every time I reload my page.
-In the end, I saved this JSON file into a Github Gist so I could fetch the object from there later on.
+In the end, I saved this JSON file into a Github Gist so I could fetch the object from there later on.  
   
+### My fetched data looks like this:
+> <img width="1171" alt="DATA_npr-fetched" src="https://user-images.githubusercontent.com/55492381/98928677-5f94f480-24da-11eb-9a62-9e83c213d514.png">
+  
+There is so much data pact in a single object:  
+> <img width="1149" alt="Schermafbeelding 2020-11-12 om 11 32 15" src="https://user-images.githubusercontent.com/55492381/98928944-b995ba00-24da-11eb-9769-6fa701520b2d.png">
+
+### How I want my object to look like
 Now I can start working with my fetched data object. Time to clean it and transform it into an array of objects I need for my visualization.  
 I want an object with the following keys:  
-* City Name  
-* Description  
-* Capacity  
+```javascript
+{
+    city: "Appingedam"
+    description: "P+R Station Appingedam (Appingedam)"
+    capacity: 22
+}
+``` 
 
 Starting with the city name I noticed that the city name was noted on two different places and that how one place could have it undefined the other place still might show it. So to gather two arrays with these city names I used the following cleaning and transforming functions:  
 ```javascript
@@ -357,7 +397,8 @@ function removeOuterArray(prData) {
     return prData.map(result => result[0]);
 }
 ```
-this now returned 405 of the following objects:  
+  
+### this returned 405 of the following objects:  
 ```javascript
 0:
 accessPointAddress: {emailAddresses: Array(1), streetName: "Stationsweg", houseNumber: "36", zipcode: "9901CS", city: "Appingedam", …}
@@ -424,8 +465,14 @@ function wrapCity(cityNameOne, cityNameTwo) {
 }
 // RESOURCE https://stackoverflow.com/questions/40539591/how-to-create-an-array-of-objects-from-multiple-arrays
 ```
-Now I have an array of objects containing both city names. First step done!  
-Now on to the capacities of these objects..  
+### Now I have an array of objects containing both city names. First step done!  
+```javascript
+{
+    cityFirst: "Appingedam"
+    citySecond: "Appingedam"
+}
+```
+### Moving on to the capacities of these objects..  
 ```javascript
     let prSpecifications = filterData(prData, 'specifications') // all specifications
     let prSpecificationClean = removeOuterArray(prSpecifications); // all specificiations without the outer array
@@ -434,13 +481,13 @@ Now on to the capacities of these objects..
 
     let prCapicity = filterData(prSPecificationFixed, 'capacity'); //  Array of capacity for each parking area
 ```
-The same steps as gathering the city names, first filtering on the big object file for `specifications`, then removing the outer Array and cleaning the empty values. After that, I could filter again for capacity. I now also have an array with capacities.
+The same steps as gathering the city names, first filtering on the big object file for `specifications`, then removing the outer Array and cleaning the empty values. After that, I could filter again for capacity. I now also have an array of capacities.
 Let's get the description as well! 
 ```javascript
 let prDescription = filterData(data, 'description'); // array with descriptions
 ```
 The description was not wrapped into other arrays or objects, so easy to extract.  
-I now have:  
+I now have the following data arrays
 * 1 object with 2 city names  
 * Array with capacities  
 * Array with descriptions  
@@ -459,15 +506,17 @@ function wrap(city, capacity, description) {
     return items
 }
 ```
-The object I now have looks like this:  
+  
+### My transforming is nearly done, my current object looks as follows:  
 ```javascript
-0:
-capacity: 150
-cityFirst: "Delft"
-citySecond: "Delft"
-description: "P+R Delft-Zuid (Delft)"
-__proto__: Object
+{
+    capacity: 150
+    cityFirst: "Delft"
+    citySecond: "Delft"
+    description: "P+R Delft-Zuid (Delft)"
+}
 ```
+
 Since my concept just includes the Randstad cities, for now, I want my array to only have data points for the Randstad Cites.
 Before i st
 I used the following functions for that:  
@@ -516,6 +565,7 @@ function listUnique(rsData) {
 
 }
 ```
+### Array with objects with Randstad cities
 I now have an array with 50 unique objects for all P+R Parking areas in the Randstad.
 But in my object there are still 2 city names, I am going to transform that into 1 city name.  
 ```javascript
@@ -565,12 +615,15 @@ function cleanRandStadData(rsData) {
 }
 ```
 The function `combineData` takes two arguments, the data and the city. If the city name in the argument equals the city name in either on of the two in the object it returns the city key value now as the argument city. If it does not equal the city name it returns the old object as was.  
-  
+ 
+### Data cleaned and transformed for use 
 I now have a clean and transformed data array of 50 objects that look like this:  
 ```javascript
-capacity: 150
-city: "Delft"
-description: "P+R Delft-Zuid (Delft)"
+{
+    capacity: 150
+    city: "Delft"
+    description: "P+R Delft-Zuid (Delft)"
+}
 ```
 This data can be used for my visualization.  
   
