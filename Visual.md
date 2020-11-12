@@ -1,4 +1,5 @@
 ## Learning D3 and my progress
+_Still need to write the content for this page, I will describe the progress of how I created my Bar Chart from the Curran tutorials to the first working version and finally to an interactive one with transitions._
 
 <img width="961" alt="BC_example_barchart_Curran" src="https://user-images.githubusercontent.com/55492381/98918264-b0522080-24cd-11eb-823c-ae7407e691bd.png">  
 
