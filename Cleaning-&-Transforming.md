@@ -1,7 +1,6 @@
-### Cleaning data
-My goal is to clean data to useful arrays of data.  
-At the start, I used the survey data from the datavis course.   
-Further in my progress, I start cleaning data from the RDW API's.  
+### Cleaning and transforming
+I've done this process 3 times. I started to learn the basics while cleaning the survey data.  
+After the basics, I moved on to real data, the NS API, and in the end a big dataset from NPR.
 
 ### Index
 [Survey data column: Aantal glazen water per dag](https://github.com/NathanNeelis/frontend-data/wiki/cleaning#survey-data-column-aantal-glazen-water-per-dag)  
@@ -9,274 +8,11 @@ Further in my progress, I start cleaning data from the RDW API's.
 [Cleaning & Transforming NS API datasets](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-&-Transforming#cleaning-ns-api-dataset)  
 [Cleaning & Transforming NPR open data](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-&-Transforming#cleaning-npr-dataset)
 
-## Survey data column: Aantal glazen water per dag
-Because my coding skills are still a bit rusty, I started off with an easy data column to clean.  
-The data in this column are the amount of glasses water the participant drinks each day.  
 
-#### Original column information
-* 93 datapoints 
-* string data
-
-#### To do list
-* remove all empty keys
-* convert strings to number / integer data.
-
-#### Remove all empty keys
-In order to use the data, I want to remove all empty keys in the array.  
-The code below is how:  
-```javascript
-function removeEmptySlots(arr) {
-    let cleanData = arr.filter(keys => keys != "");
-    return cleanData;
-}
-```
-
-#### Convert strings to integers
-To use this data I can imagine one would prefer the data in numbers (integers) instead of strings.  
-In the code below I convert the string to integers by using the following code:
-````javascript
-function stringToNumbers(arr) {
-    let newCleanData = arr.map(x => +x);
-    return newCleanData;
-}
-````
-Resource: https://stackoverflow.com/questions/15677869/how-to-convert-a-string-of-numbers-to-an-array-of-numbers
-
-#### New clean column information
-* 92 datapoints 
-* numbers
+***
 
 
-## Survey data column: Oog kleur
-To challenge myself a bit further I choose to clean the eye color data column.  
-I want all eye colors to be a HEX color code.  
-
-#### Original column information
-* 93 datapoints 
-* string data
-* Most of the data is a Hex color code (#d2691e)
-
-#### To do list
-* Convert all input to lowercase
-* Convert all color names to hex color codes
-* Remove all spaces in-between strings
-* Check if there is a hashtag in front of the code
-
-#### Convert all input to lowercase
-Before I can start converting all color names to hex color codes, I want all color names to have lowercases.  
-Below here is the code I wrote to convert all array data to lowercases:  
-````javascript
-function toLowerCase(arr) {
-    let newCleanData = arr.map(x => x.toLowerCase());
-    return newCleanData;
-}
-````
-
-#### Convert all color names to hex color codes
-To have a uniform array of hex color codes I have to convert all color names to color codes.  
-I checked on a website (see resources) which color name pares with which hex color code.  
-After that I converted the names by using the .replace() method shown in the code below:    
-Not all of these color names are present in the original data, but for future data, I took all of the main colors to convert.  
-````javascript
-function replaceColorNamesToHexcolors(arr) {
-    var cleanData = arr.map(
-        x => {
-            return x
-                .replace(/blauw/, '#0000FF')
-                .replace(/blue/, '#0000FF')
-                .replace(/groen/, '#008000')
-                .replace(/green/, '#008000')
-                .replace(/bruin/, '#A52A2A')
-                .replace(/brown/, '#A52A2A')
-                .replace(/rood/, '#FF0000')
-                .replace(/red/, '#FF0000')
-                .replace(/roze/, '#FFC0CB')
-                .replace(/pink/, '#FFC0CB')
-                .replace(/oranje/, '#FFA500')
-                .replace(/orange/, '#FFA500')
-                .replace(/geel/, '#FFFF00')
-                .replace(/yellow/, '#FFFF00')
-                .replace(/paars/, '#800080')
-                .replace(/purple/, '#800080')
-                .replace(/grijs/, '#808080')
-                .replace(/gray/, '#808080')
-                .replace(/wit/, '#FFFFFF')
-                .replace(/white/, '#FFFFFF');
-        });
-    return cleanData; // Array with colornames converted to hex colors.
-}
-````
-
-Resource: https://stackoverflow.com/questions/953311/replace-string-in-javascript-array  
-Resource: https://stackoverflow.com/questions/7990879/how-to-combine-str-replace-expressions-in-javascript  
-Resource: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace  
-Resource: Color data https://htmlcolorcodes.com/color-names/  
-
-#### Remove all spaces in strings
-There were some data points that had a space between the # and the color code.  
-To make these data entries to valid color codes I have to remove the spaces.
-````javascript
-function removeSpaces(arr) {
-    let cleanData = arr.map(keys => keys.replace(/ /, ''));
-    return cleanData; 
-}
-````
-
-#### Check if there is a hashtag in front of the code
-There are a few data entries that just have the color code without the hashtag.  
-To make sure these are valid color codes I have to add a hashtag in front of the code.  
-I got a bit stuck here, because I wanted to do this with (indexOf()), but concluded that this wasn't going to work.  
-I took a sneak peek at the code of my support group member 'Marco' and found out he was using the charAt() method, this was my break through.  
-````javascript
-function hexCheck(arr) { // Check if arrayItems start with #
-    let cleanData = arr;
-    for (result in cleanData) {
-        if (arr[result].charAt(0) !== '#') { // If the first char is nog a # 
-            cleanData[result] = '#' + cleanData[result] // add the # infront of the string
-        }
-    }
-    return cleanData // return array with added #
-}
-````
-Resource: https://github.com/marcoFijan/functional-programming/blob/bfa470db102b7c095bc4bf9d1bccae51cfcb6129/index.js#L58-L70  
-
-#### New data information
-So after all my data cleaning I still have 93 entry points. But there are still 2 data points not valid.  
-One is a combination of color code and color name.  
-The other is an RGB entry point.  
-At this point, the course advances toward the RDW datasets, and for now I decided to move on. 
-
-## Cleaning NS API dataset 
-> I started off by working with this dataset, however later on I noticed all P+R data was inconclusive because for example the city Amsterdam had only 1 or 2 P+R facilities while this should be more near the 10. That's when I decided to look for another API. Which turned out to be the NPR open dataset.  
-  
-But the work I did on the NS dataset is described below:  
-The NS dataset has a massive amount of data. Opening the API shows me 287 different datasets. 
-The ones that are interesting are:  
-```javascript
-0: {type: "stationV2", name: "Stations", identifiers: Array(0), locations: Array(150), open: "Unknown", …}
-4: {type: "stationfacility", name: "P+R betaald", identifiers: Array(1), categories: Array(2), locations: Array(60), …}
-13: {type: "stationfacility", name: "P+R gratis", identifiers: Array(1), categories: Array(2), locations: Array(150), …}
-```
-The first one [0] is the dataset with all information about all train stations connected to 'De Nederlandse Spoorwegen'.  
-Using the filterData function I got a lot of nested information into arrays like this:  
-```javascript
-function filterData(dataArray, column) {
-    return dataArray.map(result => result[column]);
-}
-
-let trainStationName = filterData(trainStation, 'name'); // Name of the train station
-let trainStationCode = filterData(trainStation, 'stationCode'); // Unique code for each train station
-
-// location train station
-let trainStationLongitudeArray = filterData(trainStation, 'lng'); // longitude train station
-let trainStationLatitudeArray = filterData(trainStation, 'lat'); // latitude train station
-let trainStationLocation = latLongCombine(trainStationLatitudeArray, trainStationLongitudeArray);
-
-let trainStationCountry = filterData(trainStation, 'land');
-let trainStationNL = filterCountryNL(trainStation); // all stations based in NL
-```
-To combine the longitude and latitude I used the following function:  
-```javascript
-function latLongCombine(latitudeArray, longitudeArray) {
-    let locationArray = latitudeArray.map(function (latitude, index) {
-        return [latitude, longitudeArray[index]];
-    });
-    return locationArray;
-
-}
-// Combining lat + long array
-//Resource: https://stackoverflow.com/questions/47235728/how-to-merge-two-arrays-with-latitudes-and-longitudes-to-display-markers
-```
-
-Filtering out the trainstations in the Netherlands 
-```javascript
-function filterCountryNL(stations) {
-    let countryNL = stations.filter(function (stationArray) {
-        return stationArray.land === 'NL';
-    })
-    return countryNL;
-}
-```
-After gathering all that information into new arrays I got to work with the P+R parking datasets.
-I gathered a lot of data arrays as shown below. I didn't start yet with transforming it for visualization.  
-```javascript
-       let prPaid = nsData[4].locations; // all PR paid location data
-
-        // PR Name
-        let prPaidName = filterData(prPaid, 'name'); // Name of the PR parking area
-
-        // PR station code
-        let prPaidStationCode = filterData(prPaid, 'stationCode'); // refers to closest train station
-
-        // PR paid location data
-        let prPaidLongitudeArray = filterData(prPaid, 'lng'); // longitude PR parking area
-        let prPaidLatitudeArray = filterData(prPaid, 'lat'); // latitude PR parking area
-        let prPaidLocation = latLongCombine(prPaidLatitudeArray, prPaidLongitudeArray); // Array of lat + long combined
-        let prPaidCity = filterData(prPaid, 'city'); // All city names
-        let prPaidCityClean = removeEmptySlots(prPaidCity); // all city names with empty slots removed
-
-        // PR paid rates
-        let prPaidRates = filterData(prPaid, 'extra'); // ALL rates: Day rate regular, Hour rate regular, Day rate train passenger. + Total amount parking spaces
-        let prPaidRegularDayRate = filterData(prPaidRates, 'Dagtarief regulier'); // Day rate regular parking
-        let prPaidRegularHourRate = filterData(prPaidRates, 'Uurtarief regulier'); // Hourly rate regular parking
-        let prPaidTrainPassengerRate = filterData(prPaidRates, 'Dagtarief treinreiziger'); // Day rate for a train passenger
-
-        // PR parking spaces
-        let prPaidTotalParkingSpots = filterData(prPaidRates, 'Aantal parkeerplaatsen'); // Total amount of parking spots in the PR parking area
-
-        // ------------- PR FREE PARKING AREAS ------------- ------------- ------------- ------------- ------------- ------------- ------------- 
-        let prFree = nsData[13].locations; // all PR paid location data
-
-        // PR Name
-        let prFreeName = filterData(prFree, 'name'); // Name of the PR parking area
-
-
-        // PR station code
-        let prFreeStationCode = filterData(prFree, 'stationCode'); // refers to closest train station
-
-        // PR paid location data
-        let prFreeLongitudeArray = filterData(prFree, 'lng'); // longitude PR parking area
-        let prFreeLatitudeArray = filterData(prFree, 'lat'); // latitude PR parking area
-        let prFreeLocation = latLongCombine(prFreeLatitudeArray, prFreeLongitudeArray); // Array of lat + long combined
-        let prFreeCity = filterData(prFree, 'city'); // All city names
-        let prFreeCityClean = removeEmptySlots(prFreeCity); // all city names with empty slots removed
-
-        // PR parking spaces
-        let prFreeExtra = filterData(prFree, 'extra');
-        let prFreeTotalParkingSpots = filterData(prFreeExtra, 'Aantal parkeerplaatsen'); // Total amount of parking spots in the PR parking area
-```
-### How my data looks like after cleaning and transforming
-Keep in mind that I worked this to the point that I had all my data in individual arrays. I only transformed the location into an object. After that I quit working on this dataset.  
-
-> **Station data**
-> ```
-> let trainStationName = Array with transtation names (150 in total)
-> let trainStationCode = Array with station codes (150 in total)
-> let trainStationLocation = Array with objects with 2 keys (longitude and latitude) (150 in total)
-> let trainStationNL = Array with objects with all trainstations in the Netherlands (106 in total)
-> ```
-> **P+R Paid data**
-> ```
-> let prPaid = Array with all P+R locations that are paid (60 in total)
-> let prPaidName = Array with names of the P+R paid locations (60 in total)
-> let prPaidLocation = Array with objects with 2 keys (longitude and latitude)(60 in total)
-> let prPaidCity = Array with city names of the P+R (60 in total)
-> let prPaidRegularDayRate = Array with Day rate regular parking
-> let prPaidRegularHourRate = Array with Hourly rate regular parking
-> let prPaidTrainPassengerRate = Arrahy with Day rate for a train passenger
-> let prPaidTotalParkingSpots = Array with Total amount of parking spots in the PR parking area
-> ```
-> **P+R free data**
-> ```
-> let prFree = Array with all P+R locations that are free (150 in total)
-> let prFreeName = Array with names of the P+R free locations (150 in total)
-> let prFreeLocation = Array with objects with 2 keys (longitude and latitude)(150 in total)
-> let prFreeCity = Array with city names of the P+R (150 in total)
-> let prFreeTotalParkingSpots = Array with Total amount of parking spots in the PR parking area
-> ```
-
-
-## Cleaning NPR dataset
+# Cleaning NPR dataset
 Opening the NPR dataset, it contains around 8000 entries of the following objects:  
 ```javascript
   "ParkingFacilities": [
@@ -670,6 +406,283 @@ By using this function I have a new array with only 9 objects with the total amo
 7: {description: "P+R Hoogvliet (Rotterdam)", city: "Rotterdam", capacity: 7622}
 8: {description: "P+R Bos en Lommer (Amsterdam)", city: "Amsterdam", capacity: 3380}
 ```
+
+***
+
+# Cleaning NS API dataset 
+> I started off by working with this dataset, however later on I noticed all P+R data was inconclusive because for example the city Amsterdam had only 1 or 2 P+R facilities while this should be more near the 10. That's when I decided to look for another API. Which turned out to be the NPR open dataset.  
+  
+But the work I did on the NS dataset is described below:  
+The NS dataset has a massive amount of data. Opening the API shows me 287 different datasets. 
+The ones that are interesting are:  
+```javascript
+0: {type: "stationV2", name: "Stations", identifiers: Array(0), locations: Array(150), open: "Unknown", …}
+4: {type: "stationfacility", name: "P+R betaald", identifiers: Array(1), categories: Array(2), locations: Array(60), …}
+13: {type: "stationfacility", name: "P+R gratis", identifiers: Array(1), categories: Array(2), locations: Array(150), …}
+```
+The first one [0] is the dataset with all information about all train stations connected to 'De Nederlandse Spoorwegen'.  
+Using the filterData function I got a lot of nested information into arrays like this:  
+```javascript
+function filterData(dataArray, column) {
+    return dataArray.map(result => result[column]);
+}
+
+let trainStationName = filterData(trainStation, 'name'); // Name of the train station
+let trainStationCode = filterData(trainStation, 'stationCode'); // Unique code for each train station
+
+// location train station
+let trainStationLongitudeArray = filterData(trainStation, 'lng'); // longitude train station
+let trainStationLatitudeArray = filterData(trainStation, 'lat'); // latitude train station
+let trainStationLocation = latLongCombine(trainStationLatitudeArray, trainStationLongitudeArray);
+
+let trainStationCountry = filterData(trainStation, 'land');
+let trainStationNL = filterCountryNL(trainStation); // all stations based in NL
+```
+To combine the longitude and latitude I used the following function:  
+```javascript
+function latLongCombine(latitudeArray, longitudeArray) {
+    let locationArray = latitudeArray.map(function (latitude, index) {
+        return [latitude, longitudeArray[index]];
+    });
+    return locationArray;
+
+}
+// Combining lat + long array
+//Resource: https://stackoverflow.com/questions/47235728/how-to-merge-two-arrays-with-latitudes-and-longitudes-to-display-markers
+```
+
+Filtering out the trainstations in the Netherlands 
+```javascript
+function filterCountryNL(stations) {
+    let countryNL = stations.filter(function (stationArray) {
+        return stationArray.land === 'NL';
+    })
+    return countryNL;
+}
+```
+After gathering all that information into new arrays I got to work with the P+R parking datasets.
+I gathered a lot of data arrays as shown below. I didn't start yet with transforming it for visualization.  
+```javascript
+       let prPaid = nsData[4].locations; // all PR paid location data
+
+        // PR Name
+        let prPaidName = filterData(prPaid, 'name'); // Name of the PR parking area
+
+        // PR station code
+        let prPaidStationCode = filterData(prPaid, 'stationCode'); // refers to closest train station
+
+        // PR paid location data
+        let prPaidLongitudeArray = filterData(prPaid, 'lng'); // longitude PR parking area
+        let prPaidLatitudeArray = filterData(prPaid, 'lat'); // latitude PR parking area
+        let prPaidLocation = latLongCombine(prPaidLatitudeArray, prPaidLongitudeArray); // Array of lat + long combined
+        let prPaidCity = filterData(prPaid, 'city'); // All city names
+        let prPaidCityClean = removeEmptySlots(prPaidCity); // all city names with empty slots removed
+
+        // PR paid rates
+        let prPaidRates = filterData(prPaid, 'extra'); // ALL rates: Day rate regular, Hour rate regular, Day rate train passenger. + Total amount parking spaces
+        let prPaidRegularDayRate = filterData(prPaidRates, 'Dagtarief regulier'); // Day rate regular parking
+        let prPaidRegularHourRate = filterData(prPaidRates, 'Uurtarief regulier'); // Hourly rate regular parking
+        let prPaidTrainPassengerRate = filterData(prPaidRates, 'Dagtarief treinreiziger'); // Day rate for a train passenger
+
+        // PR parking spaces
+        let prPaidTotalParkingSpots = filterData(prPaidRates, 'Aantal parkeerplaatsen'); // Total amount of parking spots in the PR parking area
+
+        // ------------- PR FREE PARKING AREAS ------------- ------------- ------------- ------------- ------------- ------------- ------------- 
+        let prFree = nsData[13].locations; // all PR paid location data
+
+        // PR Name
+        let prFreeName = filterData(prFree, 'name'); // Name of the PR parking area
+
+
+        // PR station code
+        let prFreeStationCode = filterData(prFree, 'stationCode'); // refers to closest train station
+
+        // PR paid location data
+        let prFreeLongitudeArray = filterData(prFree, 'lng'); // longitude PR parking area
+        let prFreeLatitudeArray = filterData(prFree, 'lat'); // latitude PR parking area
+        let prFreeLocation = latLongCombine(prFreeLatitudeArray, prFreeLongitudeArray); // Array of lat + long combined
+        let prFreeCity = filterData(prFree, 'city'); // All city names
+        let prFreeCityClean = removeEmptySlots(prFreeCity); // all city names with empty slots removed
+
+        // PR parking spaces
+        let prFreeExtra = filterData(prFree, 'extra');
+        let prFreeTotalParkingSpots = filterData(prFreeExtra, 'Aantal parkeerplaatsen'); // Total amount of parking spots in the PR parking area
+```
+### How my data looks like after cleaning and transforming
+Keep in mind that I worked this to the point that I had all my data in individual arrays. I only transformed the location into an object. After that I quit working on this dataset.  
+
+> **Station data**
+> ```
+> let trainStationName = Array with transtation names (150 in total)
+> let trainStationCode = Array with station codes (150 in total)
+> let trainStationLocation = Array with objects with 2 keys (longitude and latitude) (150 in total)
+> let trainStationNL = Array with objects with all trainstations in the Netherlands (106 in total)
+> ```
+> **P+R Paid data**
+> ```
+> let prPaid = Array with all P+R locations that are paid (60 in total)
+> let prPaidName = Array with names of the P+R paid locations (60 in total)
+> let prPaidLocation = Array with objects with 2 keys (longitude and latitude)(60 in total)
+> let prPaidCity = Array with city names of the P+R (60 in total)
+> let prPaidRegularDayRate = Array with Day rate regular parking
+> let prPaidRegularHourRate = Array with Hourly rate regular parking
+> let prPaidTrainPassengerRate = Arrahy with Day rate for a train passenger
+> let prPaidTotalParkingSpots = Array with Total amount of parking spots in the PR parking area
+> ```
+> **P+R free data**
+> ```
+> let prFree = Array with all P+R locations that are free (150 in total)
+> let prFreeName = Array with names of the P+R free locations (150 in total)
+> let prFreeLocation = Array with objects with 2 keys (longitude and latitude)(150 in total)
+> let prFreeCity = Array with city names of the P+R (150 in total)
+> let prFreeTotalParkingSpots = Array with Total amount of parking spots in the PR parking area
+> ```
+
+
+***
+
+
+# Cleaning Survey data
+
+## Survey data column: Aantal glazen water per dag
+Because my coding skills are still a bit rusty, I started off with an easy data column to clean.  
+The data in this column are the amount of glasses water the participant drinks each day.  
+
+#### Original column information
+* 93 datapoints 
+* string data
+
+#### To do list
+* remove all empty keys
+* convert strings to number / integer data.
+
+#### Remove all empty keys
+In order to use the data, I want to remove all empty keys in the array.  
+The code below is how:  
+```javascript
+function removeEmptySlots(arr) {
+    let cleanData = arr.filter(keys => keys != "");
+    return cleanData;
+}
+```
+
+#### Convert strings to integers
+To use this data I can imagine one would prefer the data in numbers (integers) instead of strings.  
+In the code below I convert the string to integers by using the following code:
+````javascript
+function stringToNumbers(arr) {
+    let newCleanData = arr.map(x => +x);
+    return newCleanData;
+}
+````
+Resource: https://stackoverflow.com/questions/15677869/how-to-convert-a-string-of-numbers-to-an-array-of-numbers
+
+#### New clean column information
+* 92 datapoints 
+* numbers
+
+
+## Survey data column: Oog kleur
+To challenge myself a bit further I choose to clean the eye color data column.  
+I want all eye colors to be a HEX color code.  
+
+#### Original column information
+* 93 datapoints 
+* string data
+* Most of the data is a Hex color code (#d2691e)
+
+#### To do list
+* Convert all input to lowercase
+* Convert all color names to hex color codes
+* Remove all spaces in-between strings
+* Check if there is a hashtag in front of the code
+
+#### Convert all input to lowercase
+Before I can start converting all color names to hex color codes, I want all color names to have lowercases.  
+Below here is the code I wrote to convert all array data to lowercases:  
+````javascript
+function toLowerCase(arr) {
+    let newCleanData = arr.map(x => x.toLowerCase());
+    return newCleanData;
+}
+````
+
+#### Convert all color names to hex color codes
+To have a uniform array of hex color codes I have to convert all color names to color codes.  
+I checked on a website (see resources) which color name pares with which hex color code.  
+After that I converted the names by using the .replace() method shown in the code below:    
+Not all of these color names are present in the original data, but for future data, I took all of the main colors to convert.  
+````javascript
+function replaceColorNamesToHexcolors(arr) {
+    var cleanData = arr.map(
+        x => {
+            return x
+                .replace(/blauw/, '#0000FF')
+                .replace(/blue/, '#0000FF')
+                .replace(/groen/, '#008000')
+                .replace(/green/, '#008000')
+                .replace(/bruin/, '#A52A2A')
+                .replace(/brown/, '#A52A2A')
+                .replace(/rood/, '#FF0000')
+                .replace(/red/, '#FF0000')
+                .replace(/roze/, '#FFC0CB')
+                .replace(/pink/, '#FFC0CB')
+                .replace(/oranje/, '#FFA500')
+                .replace(/orange/, '#FFA500')
+                .replace(/geel/, '#FFFF00')
+                .replace(/yellow/, '#FFFF00')
+                .replace(/paars/, '#800080')
+                .replace(/purple/, '#800080')
+                .replace(/grijs/, '#808080')
+                .replace(/gray/, '#808080')
+                .replace(/wit/, '#FFFFFF')
+                .replace(/white/, '#FFFFFF');
+        });
+    return cleanData; // Array with colornames converted to hex colors.
+}
+````
+
+Resource: https://stackoverflow.com/questions/953311/replace-string-in-javascript-array  
+Resource: https://stackoverflow.com/questions/7990879/how-to-combine-str-replace-expressions-in-javascript  
+Resource: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace  
+Resource: Color data https://htmlcolorcodes.com/color-names/  
+
+#### Remove all spaces in strings
+There were some data points that had a space between the # and the color code.  
+To make these data entries to valid color codes I have to remove the spaces.
+````javascript
+function removeSpaces(arr) {
+    let cleanData = arr.map(keys => keys.replace(/ /, ''));
+    return cleanData; 
+}
+````
+
+#### Check if there is a hashtag in front of the code
+There are a few data entries that just have the color code without the hashtag.  
+To make sure these are valid color codes I have to add a hashtag in front of the code.  
+I got a bit stuck here, because I wanted to do this with (indexOf()), but concluded that this wasn't going to work.  
+I took a sneak peek at the code of my support group member 'Marco' and found out he was using the charAt() method, this was my break through.  
+````javascript
+function hexCheck(arr) { // Check if arrayItems start with #
+    let cleanData = arr;
+    for (result in cleanData) {
+        if (arr[result].charAt(0) !== '#') { // If the first char is nog a # 
+            cleanData[result] = '#' + cleanData[result] // add the # infront of the string
+        }
+    }
+    return cleanData // return array with added #
+}
+````
+Resource: https://github.com/marcoFijan/functional-programming/blob/bfa470db102b7c095bc4bf9d1bccae51cfcb6129/index.js#L58-L70  
+
+#### New data information
+So after all my data cleaning I still have 93 entry points. But there are still 2 data points not valid.  
+One is a combination of color code and color name.  
+The other is an RGB entry point.  
+At this point, the course advances toward the RDW datasets, and for now I decided to move on. 
+
+
+
 
 
 
