@@ -1,7 +1,7 @@
 
 ## Learning D3 and my progress
 ### Index
-[Used d3 examples](https://github.com/NathanNeelis/frontend-data/wiki/Visual#Examples-I-used-for-my-bar-chart)
+[Used d3 examples](https://github.com/NathanNeelis/frontend-data/wiki/Visual#Examples-I-used-for-my-bar-chart)  
 [bar chart anatomy](https://github.com/NathanNeelis/frontend-data/wiki/Visual#bar-chart-anatomy)  
 [D3 scales](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-scales)  
 [D3 axis](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-axis)  
