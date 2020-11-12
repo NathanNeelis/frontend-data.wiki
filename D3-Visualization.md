@@ -1,17 +1,21 @@
-## Learning D3 and my progress
-### Examples I used for my bar chart
-* [Currans tutorial](https://vizhub.com/curran/a44b38541b6e47a4afdd2dfe67a302c5)  
-* [Laurens live coding example](https://vizhub.com/Razpudding/c2a9c9b4fde84816931c404951c79873)  
-<img width="500" alt="BC_example_barchart_Curran" src="https://user-images.githubusercontent.com/55492381/98918264-b0522080-24cd-11eb-823c-ae7407e691bd.png">
-<img width="500" alt="Schermafbeelding 2020-11-12 om 13 33 30" src="https://user-images.githubusercontent.com/55492381/98940695-a93a0b00-24eb-11eb-9f87-f7439f6b6b61.png">
 
-## Index
+## Learning D3 and my progress
+### Index
+[Used d3 examples](https://github.com/NathanNeelis/frontend-data/wiki/Visual#Examples-I-used-for-my-bar-chart)
 [bar chart anatomy](https://github.com/NathanNeelis/frontend-data/wiki/Visual#bar-chart-anatomy)  
 [D3 scales](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-scales)  
 [D3 axis](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-axis)  
 [D3 bars](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-bars)  
 [D3 update](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-update)  
 [My D3 process](https://github.com/NathanNeelis/frontend-data/wiki/Visual#my-d3-process) - Recommondation to read!  
+
+### Examples I used for my bar chart
+* [Currans tutorial](https://vizhub.com/curran/a44b38541b6e47a4afdd2dfe67a302c5)  
+* [Laurens live coding example](https://vizhub.com/Razpudding/c2a9c9b4fde84816931c404951c79873)  
+<img width="500" alt="BC_example_barchart_Curran" src="https://user-images.githubusercontent.com/55492381/98918264-b0522080-24cd-11eb-823c-ae7407e691bd.png">
+<img width="500" alt="Schermafbeelding 2020-11-12 om 13 33 30" src="https://user-images.githubusercontent.com/55492381/98940695-a93a0b00-24eb-11eb-9f87-f7439f6b6b61.png">
+
+
 
 ## Bar chart anatomy
 My bar chart is created by four different components
