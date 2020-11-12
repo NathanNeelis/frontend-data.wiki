@@ -1,13 +1,13 @@
 
 ## Learning D3 and my progress
 ### Index
-[Used d3 examples](https://github.com/NathanNeelis/frontend-data/wiki/Visual#Examples-I-used-for-my-bar-chart)  
-[bar chart anatomy](https://github.com/NathanNeelis/frontend-data/wiki/Visual#bar-chart-anatomy)  
-[D3 scales](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-scales)  
-[D3 axis](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-axis)  
-[D3 bars](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-bars)  
-[D3 update](https://github.com/NathanNeelis/frontend-data/wiki/Visual#d3-update)  
-[My D3 process](https://github.com/NathanNeelis/frontend-data/wiki/Visual#my-d3-process) - Recommondation to read!  
+[Used d3 examples](https://github.com/NathanNeelis/frontend-data/wiki/D3-Visualization#Examples-I-used-for-my-bar-chart)  
+[bar chart anatomy](https://github.com/NathanNeelis/frontend-data/wiki/D3-Visualization#bar-chart-anatomy)  
+[D3 scales](https://github.com/NathanNeelis/frontend-data/wiki/D3-Visualization#d3-scales)  
+[D3 axis](https://github.com/NathanNeelis/frontend-data/wiki/D3-Visualization#d3-axis)  
+[D3 bars](https://github.com/NathanNeelis/frontend-data/wiki/D3-Visualization#d3-bars)  
+[D3 update](https://github.com/NathanNeelis/frontend-data/wiki/D3-Visualization#d3-update)  
+[My D3 process](https://github.com/NathanNeelis/frontend-data/wiki/D3-Visualization#my-d3-process) - Recommondation to read!  
 
 ### Examples I used for my bar chart
 * [Currans tutorial](https://vizhub.com/curran/a44b38541b6e47a4afdd2dfe67a302c5)  
