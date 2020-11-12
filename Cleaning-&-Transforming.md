@@ -148,6 +148,7 @@ At this point, the course advances toward the RDW datasets, and for now I decide
 
 ## Cleaning NS API dataset 
 > I started off by working with this dataset, however later on I noticed all P+R data was inconclusive because for example the city Amsterdam had only 1 or 2 P+R facilities while this should be more near the 10. That's when I decided to look for another API. Which turned out to be the NPR open dataset.  
+  
 But the work I did on the NS dataset is described below:  
 The NS dataset has a massive amount of data. Opening the API shows me 287 different datasets. 
 The ones that are interesting are:  
@@ -399,7 +400,7 @@ function removeOuterArray(prData) {
 }
 ```
   
-### This returned 405 of the following objects:  
+#### This returned 405 of the following objects:  
 ```javascript
 0:
 accessPointAddress: {emailAddresses: Array(1), streetName: "Stationsweg", houseNumber: "36", zipcode: "9901CS", city: "Appingedam", …}
@@ -466,7 +467,7 @@ function wrapCity(cityNameOne, cityNameTwo) {
 }
 // RESOURCE https://stackoverflow.com/questions/40539591/how-to-create-an-array-of-objects-from-multiple-arrays
 ```
-### Now I have an array of objects containing both city names. First step done!  
+#### Now I have an array of objects containing both city names. First step done!  
 ```javascript
 {
     cityFirst: "Appingedam"
