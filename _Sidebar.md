@@ -11,7 +11,7 @@
 [:school_satchel: Functional patterns](https://github.com/NathanNeelis/frontend-data/wiki/functional-patterns)  
 [:construction: Modules](https://github.com/NathanNeelis/frontend-data/wiki/Modules)  
 [:new: Cleaning & transforming](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-&-Transforming)  
-[:thermometer: D3 Visual]()  
+[:thermometer: D3 Visual](https://github.com/NathanNeelis/frontend-data/wiki/Visual)  
 
 #### :cinema: Process
 [:mag: Research process](https://github.com/NathanNeelis/frontend-data/wiki/Research-process)  
