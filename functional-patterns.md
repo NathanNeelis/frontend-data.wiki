@@ -52,17 +52,7 @@ function replaceColorNamesToHexcolors(arr) {
                 .replace(/blauw/, '#0000FF')
                 .replace(/blue/, '#0000FF')
                 .replace(/groen/, '#008000')
-                .replace(/green/, '#008000')
-                .replace(/bruin/, '#A52A2A')
-                .replace(/brown/, '#A52A2A')
-                .replace(/rood/, '#FF0000')
-                .replace(/red/, '#FF0000')
-                .replace(/roze/, '#FFC0CB')
-                .replace(/pink/, '#FFC0CB')
-                .replace(/oranje/, '#FFA500')
-                .replace(/orange/, '#FFA500')
-                .replace(/geel/, '#FFFF00')
-                .replace(/yellow/, '#FFFF00')
+               // removed some replaces to shorten the example
                 .replace(/paars/, '#800080')
                 .replace(/purple/, '#800080')
                 .replace(/grijs/, '#808080')
@@ -90,7 +80,7 @@ function removeEmptySlots(arr) {
 ```
 
 ### Higher order functions
-I wrote some documentation on the higher-order functions [here](https://github.com/NathanNeelis/functional-programming/wiki/Functional-programming#higher-order-functions) in my wiki. Here I will give two examples of high-order functions that I used to create new arrays instead of changing the original one. 
+I wrote some documentation on the higher-order functions [here](https://github.com/NathanNeelis/frontend-data/wiki/Functional-programming#higher-order-functions) in my wiki. Here I will give two examples of high-order functions that I used to create new arrays instead of changing the original one. 
 #### filter
 Same code example as above, it takes an array of data, filters out what I want to have and returns those values in a new array.
 ```javascript
@@ -121,4 +111,30 @@ As you can see in the code below I create variables that are attached to functio
     let accessPointDataArrayClean = removeOuterArray(accessPointDataArray); // Array with all accesPoint data without outer array
     let accessPointDataArrayFixed = fixEmptyValues(accessPointDataArrayClean); // Array with all missing values set to "0"
 
+```
+
+### Composition
+To make my code more readable I used modules to create my bar chart.  
+In the code example below you can see that I import two functions from the transfrom file.  
+I combined all data cleaning and transforming into the cleaningData function. But for the interaction happening in the visual I use the combineDoubleCities as well. Now instead of having 256 lines of code extra I only have 4 lines in my main file.
+```javascript
+import {
+  combineDoubleCities,
+  cleaningData
+} from './transform';
+```
+As I said above, I combined a lot of functions so I only have to export two functions to my main file.
+These export functions are on the top of my transform document also for the composition so you can quickly find what you want to know coming from the main index file.  
+In the code example, you see how I pack all my functions into a new function that I export to the main index file which I use to clean and transform my whole dataset.
+```javascript
+export function cleaningData(data) {
+    let prCapacity = getCapacity(data); // Array with all capacity data
+    let prCityArray = filterCity(data); // array with all city names
+    let prDescription = filterData(data, 'description'); // array with descriptions
+    let objectArray = wrap(prCityArray, prCapacity, prDescription); // combine capacity, cityname and description into one object
+    let randstadCities = selectRandstad(objectArray); // array with all randstad city data
+    let randstadClean = cleanRandStadData(randstadCities); // array transformed for data vis
+    let cleanData = listUnique(randstadClean); // Array with unique data points
+    return cleanData
+}
 ```
