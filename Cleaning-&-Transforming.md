@@ -378,7 +378,7 @@ I want an object with the following keys:
 }
 ```
    
-### Start transforming the data - getting the city name
+### Step 1: Start transforming the data - getting the city name
 Starting with the city name I noticed that the city name was noted in two different places and that how one place could have it undefined the other place still might show it. So to gather two arrays with these city names I used the following cleaning and transforming functions:  
 ```javascript
 let accessPointDataArray = filterData(prData, 'accessPoints'); // Array with all accesPoint data 
@@ -474,7 +474,7 @@ function wrapCity(cityNameOne, cityNameTwo) {
 }
 ```
 
-### Transforming the capacity
+### Step 2: Transforming the capacity
 ```javascript
     let prSpecifications = filterData(prData, 'specifications') // all specifications
     let prSpecificationClean = removeOuterArray(prSpecifications); // all specificiations without the outer array
@@ -485,7 +485,7 @@ function wrapCity(cityNameOne, cityNameTwo) {
 ```
 The same steps as gathering the city names, first filtering on the big object file for `specifications`, then removing the outer Array and cleaning the empty values. After that, I could filter again for capacity. I now also have an array of capacities.
 
-### Transforming the description 
+### Step 3: Transforming the description 
 ```javascript
 let prDescription = filterData(data, 'description'); // array with descriptions
 ```
@@ -495,7 +495,7 @@ I now have the following data arrays
 * Array with capacities  
 * Array with descriptions  
 
-### Transforming city names, description and capacity into an object
+### Step 4: Transforming city names, description and capacity into an object
 The next step is to combine this into 1 object. I did so with the following function:  
 ```javascript
 function wrap(city, capacity, description) {
@@ -521,7 +521,7 @@ My transforming is nearly done, my current object looks as follows:
     description: "P+R Delft-Zuid (Delft)"
 }
 ```
-### Cleaning to just randstad cities
+### Step 5: Cleaning to just randstad cities
 Since my concept just includes the Randstad cities, for now, I want my array to only have data points for the Randstad Cites.
 I used the following functions for that:  
 ```javascript
@@ -569,7 +569,7 @@ function listUnique(rsData) {
 
 }
 ```
-### Transforming the 2 city names into just one object key "city"
+### Step 6: Transforming the 2 city names into just one object key "city"
 I now have an array with 50 unique objects for all P+R Parking areas in the Randstad.
 But in my object there are still 2 city names, I am going to transform that into 1 city name.  
 ```javascript
@@ -620,7 +620,7 @@ function cleanRandStadData(rsData) {
 ```
 The function `combineData` takes two arguments, the data and the city. If the city name in the argument equals the city name in either on of the two in the object it returns the city key value now as the argument city. If it does not equal the city name it returns the old object as was.  
  
-### Data cleaned and transformed for use 
+### Result: Data cleaned and transformed for use 
 I now have a clean and transformed data array of 50 objects that look like this:  
 ```javascript
 {
@@ -631,7 +631,7 @@ I now have a clean and transformed data array of 50 objects that look like this:
 ```
 This data can be used for my visualization.  
   
-### Transforming extra data array for interaction in visual
+### Extra step: Transforming extra data array for interaction in visual
 For my interaction in the data visualization, I want to show the 9 Randstad cities with a total amount of parking spaces.  
 I got this data transformed by the following function:  
 ```Javascript
