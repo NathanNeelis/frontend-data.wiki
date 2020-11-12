@@ -3,9 +3,9 @@ I've done this process 3 times. I started to learn the basics while cleaning the
 After the basics, I moved on to real data, the NS API, and in the end a big dataset from NPR.
 
 ### Index
-[Survey data column: Aantal glazen water per dag](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-%26-Transforming#survey-data-column-aantal-glazen-water-per-dag)  
-[Survey data column: Kleur ogen](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-%26-Transforming#survey-data-column-oog-kleur)  
-[Cleaning & Transforming NS API datasets](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-%26-Transforming#cleaning-ns-api-dataset)  
+[Survey data column: Aantal glazen water per dag](https://github.com/NathanNeelis/frontend-data/wiki/CCleaning-&-Transforming#survey-data-column-aantal-glazen-water-per-dag)  
+[Survey data column: Kleur ogen](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-&-Transforming#survey-data-column-oog-kleur)  
+[Cleaning & Transforming NS API datasets](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-&-Transforming#cleaning-ns-api-dataset)  
 [Cleaning & Transforming NPR open data](https://github.com/NathanNeelis/frontend-data/wiki/Cleaning-&-Transforming#cleaning-npr-dataset)
 
 
