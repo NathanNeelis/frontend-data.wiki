@@ -77,3 +77,10 @@ This would be nice to have fixed when I have some spare time to spend on this is
   
 The long import list for the visual.js file is because of this issue. There should only be 4-5 imports.  
 <img width="164" alt="Schermafbeelding 2020-11-11 om 20 42 33" src="https://user-images.githubusercontent.com/55492381/98856822-70a02000-245e-11eb-9669-28eb4e12ac6d.png">
+
+### Update module issue
+I fixed the issue and found a way to select my checkbox.
+```javascript
+const dataSelection = select('input').property('checked') ? combineDoubleCities(data) : data
+```
+Now my main index file got really clean with only 37 lines of code.
