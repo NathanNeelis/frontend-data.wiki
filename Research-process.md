@@ -36,7 +36,7 @@ So after a talk with my teacher Laurens I decided to focus on the P+R parking ar
 ![PR_BulletChart-digital](https://user-images.githubusercontent.com/55492381/98228798-63180100-1f59-11eb-9955-1992e18a7abc.jpg)  
 
 ### Research concept 1.4 after feedback Volkskrant
-[My presentation can be seen here]()  
+[My presentation can be seen here](https://github.com/NathanNeelis/frontend-data/blob/master/concept/presentatie.pdf)  
 My feedback from Joris was that he was very satisfied with my concept, but out of a journalistic point of view, he would like to see my concept and research coming to a conclusion. So for example, city X is very hard to reach by using P+R parking facilities.  
   
 The feedback I got from Laurens was that it might be worth it to look for numbers for the total amount of parking spaces instead of just look at how many parking facilities.  
