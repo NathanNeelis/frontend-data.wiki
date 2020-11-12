@@ -9,7 +9,7 @@
 [D3 update](https://github.com/NathanNeelis/frontend-data/wiki/D3-Visualization#d3-update)  
 [My D3 process](https://github.com/NathanNeelis/frontend-data/wiki/D3-Visualization#my-d3-process) - Recommondation to read!  
 
-### Examples I used for my bar chart
+## Examples I used for my bar chart
 * [Currans tutorial](https://vizhub.com/curran/a44b38541b6e47a4afdd2dfe67a302c5)  
 * [Laurens live coding example](https://vizhub.com/Razpudding/c2a9c9b4fde84816931c404951c79873)  
 <img width="500" alt="BC_example_barchart_Curran" src="https://user-images.githubusercontent.com/55492381/98918264-b0522080-24cd-11eb-823c-ae7407e691bd.png">
