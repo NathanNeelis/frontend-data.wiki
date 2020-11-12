@@ -112,4 +112,13 @@ function replaceColorNamesToHexcolors(arr) {
 }
 ```
 
+### Immutability
+Instead of modifying the original data array I always create a new variable with the changed data.  
+I change them by using higher order functions like map() and filter().  
+As you can see in the code below I create variables that are attached to functions to change the array with each variable.
+```javascript
+    let accessPointDataArray = filterData(prData, 'accessPoints'); // Array with all accesPoint data 
+    let accessPointDataArrayClean = removeOuterArray(accessPointDataArray); // Array with all accesPoint data without outer array
+    let accessPointDataArrayFixed = fixEmptyValues(accessPointDataArrayClean); // Array with all missing values set to "0"
 
+```
